@@ -1,0 +1,452 @@
+{
+  "version": "2.0.0",
+  "proyecto": "Contrato de Concesión DJA-152 — Río Cócora",
+  "concesionario": "Víctor Hernán Espinosa Quevedo (C.C. 93.363.769 de Ibagué)",
+  "director_tecnico": "Ing. Sergio Ricardo Fajardo Sánchez (M.P. 041232-0632271 BYC)",
+  "expediente_cortolima": "14496 / LAM-1-20387",
+  "expediente_anm": "DJA-152 / Auto 783 de 2026 / Auto 468 de 2026",
+  "poliza_vigente": "Póliza Seguros del Estado No. 25-43101003021 ($15.414.438 COP, vig. 05/DIC/2026)",
+  "telemetria_hidrologica": {
+    "capacidad_cosecha_rom": "30.000 m³/año (48.000 t/año @ 1.60 t/m³)",
+    "tasa_diaria": "115.38 m³/día",
+    "capacidad_transporte_mpm": "641.045,44 m³/año",
+    "recarga_neta_anual": "33.468,74 m³/año (53.550 t/año)",
+    "superavit_ambiental": "+10,36% (+3.468,74 m³/año al Río Coello)",
+    "resguardo_thalweg": "+1,00 m a +1,30 m sobre nivel de estiaje",
+    "ciclo_frentes": "Trampas de 500 m³: 4.33 días cosecha, 21-22 días reposo pasivo"
+  },
+  "roles_disponibles": [
+    "Director Técnico",
+    "Especialista Minera",
+    "Especialista Ambiental",
+    "Titular Minero"
+  ],
+  "estados_disponibles": [
+    "por_hacer",
+    "en_elaboracion",
+    "en_revision",
+    "listo_radicacion",
+    "radicado_sticker"
+  ],
+  "frentes_disponibles": [
+    "Frente 1 - La Balastrera (K0+000 - K0+500)",
+    "Frente 2 - Trinchos Filtrantes (K0+500 - K1+000)",
+    "Frente 3 - Curva Cócora (K1+000 - K1+500)",
+    "Frente 4 - Dársena Central (K1+500 - K2+000)",
+    "Frente 5 - Isla Media (K2+000 - K2+500)",
+    "Frente 6 - Vado Santa Ana (K2+500 - K3+100)",
+    "General / Toda la Concesión"
+  ],
+  "ordenes": [
+    {
+      "id": "ORD-DJA-001",
+      "titulo": "Modelación Hidráulica Meyer-Peter & Müller y Balance Sedimentario Neutro (Doc 13)",
+      "tipo": "Hidrología y Dinámica Fluvial",
+      "frente": "General / Toda la Concesión",
+      "prioridad": "alta",
+      "estado": "radicado_sticker",
+      "asignadoA": "Director Técnico",
+      "responsableNombre": "Ing. Sergio Ricardo Fajardo Sánchez",
+      "creadoPor": "Director Técnico",
+      "fechaCreacion": "2026-10-12",
+      "fechaLimite": "2026-10-18",
+      "radicadoOficial": "Rad. CORTOLIMA No. 2026-ER-048912",
+      "fechaRadicacion": "2026-10-18",
+      "descripcion": "Calcular la capacidad de arrastre MPM (641.045,44 m³/año), la recarga neta EUPS-Julien (33.468,74 m³/año) y sustentar el superávit ecológico del +10,36% para levantar la medida de CORTOLIMA.",
+      "criteriosAceptacion": [
+        "Demostración de que 30.000 m³/año ROM es menor a la recarga neta anual.",
+        "Resguardo basal estricto de cota solera entre +1,00 m y +1,30 m sobre el Thalweg.",
+        "Superávit sedimentario de +3.468,74 m³/año hacia la cuenca del Río Coello."
+      ],
+      "checklist": [
+        {"item": "Cálculo de esfuerzo cortante crítico y transporte MPM", "ok": true},
+        {"item": "Estimación de recarga neta con ecuación EUPS-Julien", "ok": true},
+        {"item": "Secciones transversales con cota solera >= Thalweg + 1.0 m", "ok": true},
+        {"item": "Memoria de cálculo integrada al expediente 14496", "ok": true}
+      ],
+      "evidencias": [
+        {
+          "nombre": "Memoria de Cálculo Hidrológico MPM y Saneamiento (HTML)",
+          "url": "../../10_PLAN_MANEJO_AMBIENTAL_CORTOLIMA/07_PAQUETE_RADICACION_CORTOLIMA_FINAL/13_Memoria_Calculo_Hidrologico_Trampas_Darsenas_y_Saneamiento_DJA152.html",
+          "tipo": "html"
+        }
+      ],
+      "historial": [
+        {"fecha": "2026-10-12 08:30", "usuario": "Director Técnico", "evento": "Orden creada con prioridad alta."},
+        {"fecha": "2026-10-14 11:00", "usuario": "Director Técnico", "evento": "Simulaciones MPM y EUPS terminadas. En Revisión Técnica."},
+        {"fecha": "2026-10-16 16:00", "usuario": "Director Técnico", "evento": "Aprobado: Cifras conciliadas con superávit de +10,36%."},
+        {"fecha": "2026-10-18 10:15", "usuario": "Titular Minero", "evento": "Radicado formalmente ante CORTOLIMA bajo sticker Rad. 2026-ER-048912."}
+      ]
+    },
+    {
+      "id": "ORD-DJA-002",
+      "titulo": "Prueba Reina Forense AnnA Minería y Liquidación Deuda Real Auto 783",
+      "tipo": "Fiscalización y Regalías ANM",
+      "frente": "General / Toda la Concesión",
+      "prioridad": "alta",
+      "estado": "listo_radicacion",
+      "asignadoA": "Director Técnico",
+      "responsableNombre": "Ing. Sergio Ricardo Fajardo Sánchez",
+      "creadoPor": "Director Técnico",
+      "fechaCreacion": "2026-10-15",
+      "fechaLimite": "2026-10-25",
+      "radicadoOficial": "En cola para radicación ZETA Carpeta 9",
+      "fechaRadicacion": null,
+      "descripcion": "Demostrar la inexistencia material del cobro coactivo de $163M. Demostrar que los eventos 919000, 919004 y 919006 fueron muletilla técnica para pago de intereses y acreditar saldo real de $328.022,51 COP.",
+      "criteriosAceptacion": [
+        "Copia de certificados bancarios de pago de FBM 2024 y 2025.",
+        "Captura de pantalla de nombres de archivos en AnnA Minería acreditando pago de intereses.",
+        "Memorial suscrito por Víctor Espinosa solicitando anulación de eventos duplicados."
+      ],
+      "checklist": [
+        {"item": "Análisis forense de FBM 2024 (Rad. 146060-0) y FBM 2025 (Rad. 146059-0)", "ok": true},
+        {"item": "Comprobación de nombres de archivo en servidor ANM", "ok": true},
+        {"item": "Liquidación de intereses moratorios exactos al centavo ($328.022,51)", "ok": true},
+        {"item": "Firma notarial del memorial por el titular Víctor Espinosa", "ok": true}
+      ],
+      "evidencias": [
+        {
+          "nombre": "Auditoría Forense Eventos Clave AnnA Minería (HTML)",
+          "url": "../FISCALIZACION_FBM_REGALIAS_DJA152/04_Auditoria_Forense_Eventos_Clave_AnnA_Mineria.html",
+          "tipo": "html"
+        },
+        {
+          "nombre": "Matriz Maestra de Liquidación Regalías Auto 783 (HTML)",
+          "url": "../FISCALIZACION_FBM_REGALIAS_DJA152/01_Matriz_Maestra_Liquidacion_Regalias_y_Anulacion_Eventos_DJA152.html",
+          "tipo": "html"
+        }
+      ],
+      "historial": [
+        {"fecha": "2026-10-15 09:00", "usuario": "Director Técnico", "evento": "Iniciando análisis forense de la base de datos AnnA Minería."},
+        {"fecha": "2026-10-20 18:20", "usuario": "Director Técnico", "evento": "Prueba reina consolidada: archivos de interés moratorio identificados."},
+        {"fecha": "2026-10-24 14:00", "usuario": "Director Técnico", "evento": "Dictamen de auditoría emitido. Listo para radicación en ZETA Carpeta 9."}
+      ]
+    },
+    {
+      "id": "ORD-DJA-003",
+      "titulo": "Plan de Operación Rotativa de 6 Frentes y Rendimientos de Acarreo (Volquetas 14 m³)",
+      "tipo": "Operación Minera y Extracción",
+      "frente": "General / Toda la Concesión",
+      "prioridad": "alta",
+      "estado": "en_elaboracion",
+      "asignadoA": "Especialista Minera",
+      "responsableNombre": "Ingeniera de Minas",
+      "creadoPor": "Director Técnico",
+      "fechaCreacion": "2026-10-24",
+      "fechaLimite": "2026-11-03",
+      "radicadoOficial": null,
+      "fechaRadicacion": null,
+      "descripcion": "Modelar el ciclo operativo de cosecha en las 6 trampas de fondo de 500 m³: 4,33 días hábiles de extracción por trampa con retroexcavadora en seco sobre orilla y 21-22 días de reposo pasivo para recarga natural.",
+      "criteriosAceptacion": [
+        "Tasa de extracción de 115,38 m³/día compatible con retroexcavadora de 1,2 m³ de balde.",
+        "Ciclo de cargue directo a volquetas doble troque de 14 m³ (8 a 9 viajes diarios).",
+        "Prohibición total de maquinaria ingresando al espejo de agua o operando dentro del cauce húmedo."
+      ],
+      "checklist": [
+        {"item": "Definición geométrica de las 6 trampas de fondo de 500 m³", "ok": true},
+        {"item": "Cálculo de tiempos de ciclo de cargue y acarreo hasta patio El Porvenir", "ok": true},
+        {"item": "Cronograma rotativo de 260 días hábiles/año", "ok": false},
+        {"item": "Protocolo de repliegue de maquinaria a cota segura fuera de ronda", "ok": false}
+      ],
+      "evidencias": [
+        {
+          "nombre": "Módulo 02: Topografía, Topobatimetría y Thalweg (HTML)",
+          "url": "../SUBSANACION_AUTO_468_HTML/Modulo_02_Topografia_Topobatimetria_Thalweg.html",
+          "tipo": "html"
+        },
+        {
+          "nombre": "Visor 3D de los 6 Frentes Mineros en Río Cócora (HTML)",
+          "url": "../VISOR_WEB_3D_DJA152/index.html",
+          "tipo": "html"
+        }
+      ],
+      "historial": [
+        {"fecha": "2026-10-24 10:00", "usuario": "Director Técnico", "evento": "Orden asignada a la Especialista Minera."},
+        {"fecha": "2026-10-26 14:00", "usuario": "Especialista Minera", "evento": "En Elaboración: Geometría de dársenas y tiempos de ciclo calculados."}
+      ]
+    },
+    {
+      "id": "ORD-DJA-004",
+      "titulo": "Consolidación del Formato Básico Minero (FBM 2026) y Declaración de Regalías",
+      "tipo": "Operación Minera y Extracción",
+      "frente": "General / Toda la Concesión",
+      "prioridad": "alta",
+      "estado": "en_elaboracion",
+      "asignadoA": "Especialista Minera",
+      "responsableNombre": "Ingeniera de Minas",
+      "creadoPor": "Director Técnico",
+      "fechaCreacion": "2026-10-25",
+      "fechaLimite": "2026-11-05",
+      "radicadoOficial": null,
+      "fechaRadicacion": null,
+      "descripcion": "Estructurar las cifras oficiales de producción para el FBM 2026 conforme a la declaración de regalías del evento 990917 de AnnA Minería ($0 COP por inactividad previa) y programar liquidación trimestral.",
+      "criteriosAceptacion": [
+        "Conciliación con el Evento 990917 del 14/OCT/2026 en AnnA Minería.",
+        "Formulación de la plantilla oficial de liquidación 1% UPME para grava y arena.",
+        "Articulación con el balance ROM de 30.000 m³/año vendible seco."
+      ],
+      "checklist": [
+        {"item": "Verificación del radicado trimestral 2026 en AnnA Minería", "ok": true},
+        {"item": "Tabla de liquidación de contraprestaciones económicas Ley 141", "ok": true},
+        {"item": "Borrador de FBM 2026 para revisión de Director Técnico", "ok": false},
+        {"item": "Protocolo de cargue de declaración juramentada", "ok": false}
+      ],
+      "evidencias": [
+        {
+          "nombre": "Guía de Cargue FBM y Requerimientos ANM (HTML)",
+          "url": "../GUIAS_OPERATIVAS_ANM_HTML/04_Guia_Responder_Requerimientos_FBM.html",
+          "tipo": "html"
+        }
+      ],
+      "historial": [
+        {"fecha": "2026-10-25 11:30", "usuario": "Director Técnico", "evento": "Orden asignada a la Especialista Minera."},
+        {"fecha": "2026-10-27 09:15", "usuario": "Especialista Minera", "evento": "En Elaboración: Tabla de contraprestaciones cuadradas con UPME."}
+      ]
+    },
+    {
+      "id": "ORD-DJA-005",
+      "titulo": "Auditoría de Cargue y Conformación de las 13 Carpetas Oficiales en ZETA ANM",
+      "tipo": "Plataforma ZETA / Aseguramiento",
+      "frente": "General / Toda la Concesión",
+      "prioridad": "alta",
+      "estado": "por_hacer",
+      "asignadoA": "Especialista Minera",
+      "responsableNombre": "Ingeniera de Minas",
+      "creadoPor": "Director Técnico",
+      "fechaCreacion": "2026-10-26",
+      "fechaLimite": "2026-11-08",
+      "radicadoOficial": null,
+      "fechaRadicacion": null,
+      "descripcion": "Verificar que los 53 archivos PDF técnicos distribuidos en las 13 carpetas normativas de ZETA cumplan la nomenclatura estándar ANM, sin encabezados file:/// y con metadatos CTM12.",
+      "criteriosAceptacion": [
+        "13 de 13 carpetas con documentos verificados y checksums MD5.",
+        "Cero referencias residuales a normas o estándares obsoletos.",
+        "Validación cruzada contra el índice maestro del Auto 468."
+      ],
+      "checklist": [
+        {"item": "Comprobación de 53 PDFs en PAQUETE_RADICACION_ZETA_DJA152", "ok": false},
+        {"item": "Verificación de metadatos ISO 19115 en archivos CTM12", "ok": false},
+        {"item": "Chequeo de concordancia contra Tabla 1 ECRR 2025", "ok": false},
+        {"item": "Simulación de cargue en plataforma ZETA ANM", "ok": false}
+      ],
+      "evidencias": [
+        {
+          "nombre": "Índice de Control de Cargue ZETA 13 Carpetas (HTML)",
+          "url": "../SOPORTES_TECNICOS_ZETA_HTML/INDEX_CONTROL_CARGUE_ZETA_13_CARPETAS.html",
+          "tipo": "html"
+        }
+      ],
+      "historial": [
+        {"fecha": "2026-10-26 16:00", "usuario": "Director Técnico", "evento": "Orden creada para dar cumplimiento a la radicación ZETA definitiva."}
+      ]
+    },
+    {
+      "id": "ORD-DJA-006",
+      "titulo": "Línea Base Biótica Ribereña y Monitoreo Limnológico de Macroinvertebrados (Río Cócora)",
+      "tipo": "Gestión Ambiental CORTOLIMA",
+      "frente": "General / Toda la Concesión",
+      "prioridad": "alta",
+      "estado": "en_elaboracion",
+      "asignadoA": "Especialista Ambiental",
+      "responsableNombre": "Biólogo",
+      "creadoPor": "Director Técnico",
+      "fechaCreacion": "2026-10-24",
+      "fechaLimite": "2026-11-04",
+      "radicadoOficial": null,
+      "fechaRadicacion": null,
+      "descripcion": "Caracterizar la flora y fauna en la zona de servidumbre y riberas del Río Cócora, y establecer las 3 estaciones de muestreo limnológico de macroinvertebrados (aguas arriba, zona operativa, aguas abajo) para CORTOLIMA.",
+      "criteriosAceptacion": [
+        "Índice BMWP/Col calibrado para la subcuenca del Río Coello.",
+        "Inventario florístico de especies ribereñas (Caracolí, Guadua angustifolia, Sauce).",
+        "Acreditación de cero afectación a especies vedadas o en peligro de extinción."
+      ],
+      "checklist": [
+        {"item": "Muestreo de macroinvertebrados bentónicos con red Surber en 3 puntos", "ok": true},
+        {"item": "Determinación taxonómica a nivel de familia en laboratorio", "ok": false},
+        {"item": "Ficha técnica de caracterización de cobertura vegetal", "ok": true},
+        {"item": "Informe biótico consolidado para expediente 14496", "ok": false}
+      ],
+      "evidencias": [
+        {
+          "nombre": "Estructura Estándar ICA y Monitoreo Ambiental (HTML)",
+          "url": "../../10_PLAN_MANEJO_AMBIENTAL_CORTOLIMA/05_HTML_GESTION_DATOS_PMA/04_Estructura_Estandar_ICA_Monitoreo.html",
+          "tipo": "html"
+        },
+        {
+          "nombre": "Factor Modificador Ambiental ESG y Cierre (HTML)",
+          "url": "../../10_PLAN_MANEJO_AMBIENTAL_CORTOLIMA/05_HTML_GESTION_DATOS_PMA/10_Informe_Factor_Modificador_Ambiental_ESG_y_Cierre_DJA152.html",
+          "tipo": "html"
+        }
+      ],
+      "historial": [
+        {"fecha": "2026-10-24 11:00", "usuario": "Director Técnico", "evento": "Orden asignada al Especialista Ambiental."},
+        {"fecha": "2026-10-27 15:30", "usuario": "Especialista Ambiental", "evento": "En Elaboración: Muestreo de campo en las 3 estaciones ejecutado."}
+      ]
+    },
+    {
+      "id": "ORD-DJA-007",
+      "titulo": "Ejecución de Fichas de Manejo Ambiental (PMA-01 a PMA-07) y Retiro de Ronda > 30 m",
+      "tipo": "Gestión Ambiental CORTOLIMA",
+      "frente": "Frente 1 - La Balastrera (K0+000 - K0+500)",
+      "prioridad": "alta",
+      "estado": "en_revision",
+      "asignadoA": "Especialista Ambiental",
+      "responsableNombre": "Biólogo",
+      "creadoPor": "Director Técnico",
+      "fechaCreacion": "2026-10-20",
+      "fechaLimite": "2026-10-30",
+      "radicadoOficial": "En revisión por Director Técnico",
+      "fechaRadicacion": null,
+      "descripcion": "Actualizar las 7 fichas de manejo ambiental (PMA-01 a PMA-07) conforme a la Res. 6198 y 4921 de CORTOLIMA, certificando el retiro estricto mayor a 30 metros de la ronda hídrica para toda infraestructura de acopio.",
+      "criteriosAceptacion": [
+        "Retiro mayor a 30 m de la ronda hidráulica verificado en coordenadas CTM12.",
+        "Plan de contingencia ante crecientes súbitas y derrames de hidrocarburos.",
+        "Diseño e instalación del sistema séptico integrado prefabricado conforme a RAS-0330."
+      ],
+      "checklist": [
+        {"item": "Revisión de PMA-01 (Manejo de Estériles y Finos) y PMA-02 (Emisiones)", "ok": true},
+        {"item": "Verificación en terreno de mojones de ronda hídrica > 30 m", "ok": true},
+        {"item": "Memoria de cálculo del sistema séptico prefabricado RAS-0330", "ok": true},
+        {"item": "Protocolo de manejo de aguas de lavado y trampa de grasas", "ok": true}
+      ],
+      "evidencias": [
+        {
+          "nombre": "Matriz Subsanación Res. 6198 CORTOLIMA (HTML)",
+          "url": "../../10_PLAN_MANEJO_AMBIENTAL_CORTOLIMA/05_HTML_GESTION_DATOS_PMA/01_Matriz_Subsanacion_Res6198_CORTOLIMA.html",
+          "tipo": "html"
+        },
+        {
+          "nombre": "Protocolo de Levantamiento Medida Preventiva (HTML)",
+          "url": "../../10_PLAN_MANEJO_AMBIENTAL_CORTOLIMA/05_HTML_GESTION_DATOS_PMA/02_Protocolo_Levantamiento_Medida_Preventiva.html",
+          "tipo": "html"
+        }
+      ],
+      "historial": [
+        {"fecha": "2026-10-20 14:00", "usuario": "Director Técnico", "evento": "Orden asignada al Biólogo."},
+        {"fecha": "2026-10-25 17:00", "usuario": "Especialista Ambiental", "evento": "Fichas actualizadas y memoria de saneamiento RAS-0330 completada."},
+        {"fecha": "2026-10-28 12:00", "usuario": "Especialista Ambiental", "evento": "Entregado a Revisión Técnica del Director Técnico."}
+      ]
+    },
+    {
+      "id": "ORD-DJA-008",
+      "titulo": "Certificación de Póliza Minero-Ambiental Seguros del Estado y Soporte Bancario",
+      "tipo": "Fiscalización y Regalías ANM",
+      "frente": "General / Toda la Concesión",
+      "prioridad": "alta",
+      "estado": "radicado_sticker",
+      "asignadoA": "Titular Minero",
+      "responsableNombre": "Víctor Hernán Espinosa Quevedo",
+      "creadoPor": "Director Técnico",
+      "fechaCreacion": "2026-10-10",
+      "fechaLimite": "2026-10-16",
+      "radicadoOficial": "Evento AnnA No. 927747 (Rad. 142632-0)",
+      "fechaRadicacion": "2026-06-19",
+      "descripcion": "Verificar la vigencia y comprobante de pago de la Póliza No. 25-43101003021 por $15.414.438 COP expedida por Seguros del Estado con vigencia hasta el 05/DIC/2026.",
+      "criteriosAceptacion": [
+        "Póliza debidamente radicada bajo el Evento 927747 en AnnA Minería.",
+        "Comprobante de pago bancario autenticado y anexado.",
+        "Cero riesgo de caducidad contractual por garantías mineras."
+      ],
+      "checklist": [
+        {"item": "Verificación de carátula de póliza y recibo de caja Seguros del Estado", "ok": true},
+        {"item": "Cruce contra el radicado ANM 142632-0", "ok": true},
+        {"item": "Inclusión en la Carpeta 10 de ZETA ANM", "ok": true},
+        {"item": "Copia digital certificada en SSOT_PTO.json", "ok": true}
+      ],
+      "evidencias": [
+        {
+          "nombre": "Guía Responder Requerimientos Póliza e Instrumentos (HTML)",
+          "url": "../GUIAS_OPERATIVAS_ANM_HTML/03_Guia_Responder_Requerimientos_Poliza_e_Instrumento.html",
+          "tipo": "html"
+        }
+      ],
+      "historial": [
+        {"fecha": "2026-10-10 09:00", "usuario": "Director Técnico", "evento": "Orden de control de garantías creada."},
+        {"fecha": "2026-10-12 11:30", "usuario": "Titular Minero", "evento": "Póliza y soporte de pago bancario aportados."},
+        {"fecha": "2026-10-14 16:00", "usuario": "Director Técnico", "evento": "Aprobado: Radicado Evento 927747 validado en AnnA Minería."}
+      ]
+    },
+    {
+      "id": "ORD-DJA-009",
+      "titulo": "Firma Notarial y Autenticación del Memorial de Respuesta a Auto 468",
+      "tipo": "Fiscalización y Regalías ANM",
+      "frente": "General / Toda la Concesión",
+      "prioridad": "alta",
+      "estado": "listo_radicacion",
+      "asignadoA": "Titular Minero",
+      "responsableNombre": "Víctor Hernán Espinosa Quevedo",
+      "creadoPor": "Director Técnico",
+      "fechaCreacion": "2026-10-22",
+      "fechaLimite": "2026-10-31",
+      "radicadoOficial": "Listo para firma digital / notaría",
+      "fechaRadicacion": null,
+      "descripcion": "Firmar en Notaría de Ibagué o mediante plataforma digital AutenticSign (ID 9c26cd0d) el memorial petitorio del Documento Unificado de Subsanación del PTO DJA-152.",
+      "criteriosAceptacion": [
+        "Firma del titular Víctor Hernán Espinosa Quevedo con cédula 93.363.769 de Ibagué.",
+        "Declaración de conformidad bajo el Estándar Colombiano ECRR 2025.",
+        "Anexión de la refrendación profesional del Director Técnico."
+      ],
+      "checklist": [
+        {"item": "Revisión del texto del memorial unificado", "ok": true},
+        {"item": "Aprobación técnica de los 5 tomos del PTO por Ing. Sergio Fajardo", "ok": true},
+        {"item": "Diligenciamiento de autenticación biométrica notarial", "ok": true},
+        {"item": "Generación del PDF final con checksum para ZETA", "ok": false}
+      ],
+      "evidencias": [
+        {
+          "nombre": "Documento Unificado Subsanación PTO DJA-152 Final (HTML)",
+          "url": "../SUBSANACION_AUTO_468_HTML/Documento_Unificado_Subsanacion_PTO_DJA152_Final.html",
+          "tipo": "html"
+        },
+        {
+          "nombre": "Oficio de Radicación Definitiva ZETA (HTML)",
+          "url": "../SOPORTES_TECNICOS_ZETA_HTML/01_Oficio_Radicacion_Definitiva_ZETA_Subsanacion_PTO_DJA152.html",
+          "tipo": "html"
+        }
+      ],
+      "historial": [
+        {"fecha": "2026-10-22 10:00", "usuario": "Director Técnico", "evento": "Orden emitida tras consolidación de los 5 módulos."},
+        {"fecha": "2026-10-26 18:00", "usuario": "Titular Minero", "evento": "Borrador de memorial revisado y aceptado en su totalidad."},
+        {"fecha": "2026-10-28 11:30", "usuario": "Director Técnico", "evento": "Listo para Radicación: Memorial listo para firma formal y cargue."}
+      ]
+    },
+    {
+      "id": "ORD-DJA-010",
+      "titulo": "Gestión de Servidumbre Minera de Paso y Tránsito en Predio 2 (Arts. 166-185 Ley 685)",
+      "tipo": "Operación Minera y Extracción",
+      "frente": "Frente 1 - La Balastrera (K0+000 - K0+500)",
+      "prioridad": "media",
+      "estado": "en_elaboracion",
+      "asignadoA": "Titular Minero",
+      "responsableNombre": "Víctor Hernán Espinosa Quevedo",
+      "creadoPor": "Director Técnico",
+      "fechaCreacion": "2026-10-23",
+      "fechaLimite": "2026-11-06",
+      "radicadoOficial": null,
+      "fechaRadicacion": null,
+      "descripcion": "Adelantar los acuerdos directos o solicitud de amparo administrativo de servidumbre minera legal de paso para la vía de 2,1 km que conecta el patio La Balastrera (FMI 350-6375) con la vía nacional Ibagué-Armenia.",
+      "criteriosAceptacion": [
+        "Aplicación estricta de los Arts. 166-185 y 285 de la Ley 685 de 2001.",
+        "Presupuesto de compensación de $25.000.000 COP contemplado en CAPEX Año 0.",
+        "Garantía de libre tránsito de las volquetas doble troque de 14 m³."
+      ],
+      "checklist": [
+        {"item": "Identificación catastral y de matrícula del predio sirviente", "ok": true},
+        {"item": "Oferta formal de compensación económica por canon de servidumbre", "ok": false},
+        {"item": "Plano topográfico del corredor vial de 2,1 km en CTM12", "ok": true},
+        {"item": "Minuta de acuerdo voluntario o memorial de amparo ante ANM", "ok": false}
+      ],
+      "evidencias": [
+        {
+          "nombre": "Estudio de Títulos Matrícula 350-6375 (HTML)",
+          "url": "../HTML_Gestion_Datos/05_Estudio_Titulos_Matricula_350-6375.html",
+          "tipo": "html"
+        }
+      ],
+      "historial": [
+        {"fecha": "2026-10-23 14:00", "usuario": "Director Técnico", "evento": "Orden asignada al Titular Minero."},
+        {"fecha": "2026-10-27 16:30", "usuario": "Titular Minero", "evento": "En Elaboración: Planos viales y antecedentes de mediación consolidados."}
+      ]
+    }
+  ]
+}

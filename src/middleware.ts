@@ -19,6 +19,8 @@ export const config = {
     '/api/caza/:path*',
     '/api/cotizacion/:path*',
     '/herramientas/cotizador/:path*',
+    '/herramientas/ordenes-pto/:path*',
+    '/api/ordenes-pto/:path*',
     '/dashboard/:path*',
     '/login',
     '/register',
