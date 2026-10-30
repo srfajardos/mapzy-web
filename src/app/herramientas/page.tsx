@@ -1,14 +1,21 @@
 import React from 'react';
 import Link from 'next/link';
-import { Map, Network, FileSpreadsheet, Activity, Calculator, Crosshair, ChevronRight } from 'lucide-react';
+import { Map, Network, FileSpreadsheet, Activity, Calculator, Crosshair, ChevronRight, Database } from 'lucide-react';
 
 export const metadata = {
-  title: 'Herramientas Interactivas | Mapzy',
+  title: 'Herramientas Interactivas',
   description: 'Gadgets interactivos, visores conceptuales, riesgo sísmico, cotizadores y matrices de evaluación para territorio y mapas.',
 };
 
 export default function HerramientasHubPage() {
   const herramientas = [
+    {
+      slug: 'auditoria-geodatos',
+      titulo: 'Auditoría Geoespacial & Location Intelligence',
+      descripcion: 'Motor de control de calidad de geodatos (SQL + GeoPandas EPSG:9377), detección de duplicados espaciales, geocodificación y scoring territorial.',
+      icono: Database,
+      tag: 'GIS Data Analytics'
+    },
     {
       slug: 'caza',
       titulo: 'Consola de Caza (SECOP II)',

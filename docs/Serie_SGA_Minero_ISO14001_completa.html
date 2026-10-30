@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Serie SGA Minero ISO 14001:2026 — Mapzy</title>
+<style>
+  :root{
+    --azul:#1a2a44;
+    --amarillo:#facc15;
+    --tinta:#37352f;
+    --gris:#64748b;
+    --papel:#f7f6f3;
+    --linea:#e2e8f0;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:#fff;
+    color:var(--tinta);
+    font-family:Georgia,'Times New Roman',serif;
+    font-size:18px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:0 20px 80px}
+
+  /* ---------- Portada ---------- */
+  .portada{
+    background:var(--azul);
+    color:#fff;
+    padding:56px 20px 48px;
+    text-align:center;
+    margin-bottom:36px;
+  }
+  .portada .kicker{
+    color:var(--amarillo);
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    font-size:.72rem;
+    font-weight:700;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .portada h1{
+    font-size:2rem;
+    line-height:1.2;
+    margin:0 0 14px;
+    font-weight:900;
+  }
+  .portada p{
+    color:#cbd5e1;
+    font-size:1rem;
+    font-weight:300;
+    margin:0 auto;
+    max-width:34em;
+  }
+  .autor-portada{
+    margin-top:26px;
+    padding-top:20px;
+    border-top:1px solid rgba(255,255,255,.18);
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    font-size:.85rem;
+  }
+  .autor-portada strong{display:block;color:#fff}
+  .autor-portada span{color:#94a3b8;font-size:.78rem}
+
+  /* ---------- Índice ---------- */
+  nav.toc{
+    background:var(--papel);
+    border:1px solid var(--linea);
+    border-radius:16px;
+    padding:22px;
+    margin-bottom:44px;
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  }
+  nav.toc h2{
+    font-size:.72rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--gris);
+    margin:0 0 16px;
+    font-weight:700;
+    border:0;
+    padding:0;
+  }
+  nav.toc ol{margin:0;padding-left:0;list-style:none;counter-reset:parte}
+  nav.toc > ol > li{margin-bottom:18px}
+  nav.toc > ol > li > a{
+    display:block;
+    font-weight:700;
+    color:var(--azul);
+    font-size:1rem;
+    text-decoration:none;
+    line-height:1.35;
+    margin-bottom:8px;
+  }
+  nav.toc ul{margin:0;padding-left:16px;list-style:none;border-left:2px solid var(--linea)}
+  nav.toc ul li{margin:6px 0}
+  nav.toc ul a{
+    color:var(--gris);
+    text-decoration:none;
+    font-size:.88rem;
+    line-height:1.4;
+    display:block;
+  }
+  nav.toc a:active{color:#b58900}
+
+  /* ---------- Estructura de parte ---------- */
+  .parte{margin-bottom:20px;padding-top:20px}
+  .parte-sep{
+    border:0;
+    border-top:3px solid var(--azul);
+    margin:56px 0 0;
+  }
+  .etiqueta{
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    font-size:.68rem;
+    font-weight:700;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:#94a3b8;
+    margin-bottom:12px;
+  }
+  h1.titulo{
+    font-size:1.75rem;
+    line-height:1.22;
+    font-weight:900;
+    margin:0 0 22px;
+    color:var(--tinta);
+  }
+  /* Copete: cursiva + borde amarillo izquierdo */
+  .copete{
+    border-left:4px solid var(--amarillo);
+    padding:4px 0 4px 18px;
+    margin:0 0 28px;
+  }
+  .copete p{
+    font-style:italic;
+    font-size:1.08rem;
+    line-height:1.6;
+    color:#475569;
+    font-weight:400;
+    margin:0;
+  }
+  .firma{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:16px 0;
+    border-top:1px solid var(--linea);
+    border-bottom:1px solid var(--linea);
+    margin-bottom:34px;
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  }
+  .avatar{
+    width:40px;height:40px;flex:0 0 40px;
+    border-radius:50%;
+    background:var(--azul);
+    color:var(--amarillo);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:.82rem;
+  }
+  .firma .nombre{font-size:.86rem;font-weight:600;line-height:1.3}
+  .firma .meta{font-size:.74rem;color:#94a3b8;margin-top:2px}
+
+  h2{
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    font-size:1.4rem;
+    line-height:1.28;
+    font-weight:700;
+    margin:44px 0 18px;
+    padding-bottom:12px;
+    border-bottom:1px solid var(--linea);
+    scroll-margin-top:12px;
+  }
+  h3{
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    font-size:1.14rem;
+    font-weight:700;
+    margin:32px 0 14px;
+  }
+  h4{
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    font-size:1rem;
+    font-weight:700;
+    margin:0 0 10px;
+  }
+  p{margin:0 0 18px}
+
+  /* ---------- Bloques ---------- */
+  .caja{
+    background:var(--papel);
+    border:1px solid var(--linea);
+    border-radius:14px;
+    padding:20px;
+    margin:26px 0;
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    font-size:.92rem;
+    line-height:1.55;
+  }
+  .caja ul,.caja ol{margin:0;padding-left:20px;color:#475569}
+  .caja li{margin-bottom:8px}
+  .caja p{color:#475569;font-size:.92rem;margin:0}
+  .caja p + p{margin-top:12px}
+  .caja-titulo{font-weight:700;color:var(--azul);margin-bottom:12px;font-size:1rem}
+
+  .aviso{
+    background:#f4eeee;
+    border:1px solid #fecdd3;
+    border-radius:14px;
+    padding:20px;
+    margin:26px 0;
+    color:#603b2c;
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    font-size:.9rem;
+    line-height:1.55;
+  }
+  .aviso strong{display:block;font-size:.98rem;margin-bottom:8px}
+
+  blockquote{
+    border-left:4px solid var(--amarillo);
+    background:#fefce8;
+    margin:30px 0;
+    padding:20px 20px 20px 22px;
+    border-radius:0 12px 12px 0;
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    font-size:.98rem;
+    line-height:1.6;
+    color:#334155;
+  }
+  blockquote p{margin:0}
+
+  .formula{
+    background:var(--papel);
+    border:1px solid var(--linea);
+    border-radius:14px;
+    padding:22px 14px;
+    margin:26px 0;
+    text-align:center;
+    font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+    font-size:1rem;
+    font-weight:700;
+    color:var(--azul);
+    overflow-x:auto;
+    white-space:nowrap;
+  }
+
+  .rangos{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    margin:26px 0;
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  }
+  .rango{
+    border:1px solid var(--linea);
+    border-radius:12px;
+    padding:14px 8px;
+    text-align:center;
+  }
+  .rango .n{font-size:1.3rem;font-weight:900;line-height:1.1}
+  .rango .t{font-size:.72rem;font-weight:700;color:#64748b;margin-top:4px}
+  .r1{background:#fff}.r1 .n{color:#94a3b8}
+  .r2{background:#fefce8}.r2 .n{color:#ca8a04}
+  .r3{background:#fff7ed;border-color:#fed7aa}.r3 .n{color:#ea580c}
+  .r4{background:#fef2f2;border-color:#fecaca}.r4 .n{color:#dc2626}
+
+  .lista-num{
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    font-size:.94rem;
+    margin:24px 0;
+  }
+  .item{
+    background:var(--papel);
+    border:1px solid var(--linea);
+    border-radius:14px;
+    padding:16px 18px;
+    margin-bottom:12px;
+  }
+  .item .t{font-weight:700;margin-bottom:5px;color:var(--tinta)}
+  .item .d{color:#475569;font-size:.9rem;line-height:1.55}
+
+  .dos-col{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin:26px 0;
+  }
+  .dos-col .caja{margin:0}
+
+  /* ---------- Tablas ---------- */
+  .tabla-scroll{
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    margin:26px 0;
+    border-radius:12px;
+    border:1px solid var(--linea);
+  }
+  table{
+    border-collapse:collapse;
+    width:100%;
+    min-width:520px;
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    font-size:.82rem;
+    background:#fff;
+  }
+  thead th{
+    background:var(--azul);
+    color:#fff;
+    text-align:left;
+    padding:11px 12px;
+    font-weight:700;
+    font-size:.8rem;
+    white-space:nowrap;
+  }
+  td{
+    border-top:1px solid var(--linea);
+    padding:11px 12px;
+    vertical-align:top;
+    color:#475569;
+    line-height:1.45;
+  }
+  tbody tr:nth-child(odd) td{background:var(--papel)}
+  td.destacado{font-weight:600;color:var(--tinta)}
+  .ok{color:#15803d;font-weight:700;white-space:nowrap}
+  .nc{color:#dc2626;font-weight:700;white-space:nowrap}
+  .hint{
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    font-size:.74rem;
+    color:#94a3b8;
+    margin:-18px 0 26px;
+    text-align:right;
+  }
+
+  /* ---------- Cierre y navegación ---------- */
+  .cierre-metodo{
+    background:var(--papel);
+    border-left:4px solid var(--amarillo);
+    padding:20px;
+    margin:30px 0;
+    border-radius:0 12px 12px 0;
+  }
+  .cierre-metodo p{margin:0;font-size:.98rem;line-height:1.6}
+
+  .cta{
+    background:var(--azul);
+    color:#fff;
+    border-radius:16px;
+    padding:26px 22px;
+    margin:34px 0;
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  }
+  .cta .kicker{color:var(--amarillo);font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:10px}
+  .cta .t{font-size:1.2rem;font-weight:700;margin-bottom:10px;line-height:1.3}
+  .cta p{color:#cbd5e1;font-size:.9rem;line-height:1.55;margin:0}
+
+  .volver{
+    display:block;
+    text-align:center;
+    margin:34px 0 0;
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    font-size:.82rem;
+    font-weight:700;
+    color:var(--azul);
+    text-decoration:none;
+    background:var(--papel);
+    border:1px solid var(--linea);
+    border-radius:12px;
+    padding:12px;
+  }
+  .pie-parte{
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    font-size:.74rem;
+    color:#94a3b8;
+    text-align:center;
+    line-height:1.55;
+    margin:30px 0 0;
+    padding-top:20px;
+    border-top:1px solid var(--linea);
+  }
+  .nota-final{
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    font-size:.72rem;
+    color:#cbd5e1;
+    text-align:center;
+    line-height:1.6;
+    margin-top:50px;
+    padding-top:22px;
+    border-top:1px solid var(--linea);
+  }
+  .nota-final code{
+    font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+    font-size:.9em;
+    word-break:break-all;
+    overflow-wrap:anywhere;
+  }
+
+  /* ---------- Móvil ---------- */
+  @media (max-width:600px){
+    body{font-size:17px}
+    .wrap{padding:0 16px 60px}
+    .portada{padding:40px 16px 34px}
+    .portada h1{font-size:1.5rem}
+    h1.titulo{font-size:1.4rem}
+    h2{font-size:1.2rem;margin:36px 0 16px}
+    h3{font-size:1.05rem}
+    .copete p{font-size:1rem}
+    .rangos{grid-template-columns:repeat(2,1fr)}
+    .dos-col{grid-template-columns:1fr}
+    .formula{font-size:.8rem;padding:18px 10px}
+    table{font-size:.78rem;min-width:480px}
+    thead th,td{padding:9px 10px}
+    nav.toc{padding:18px}
+  }
+  @media print{
+    .portada{background:#fff!important;color:#000!important}
+    .portada h1,.autor-portada strong{color:#000!important}
+    nav.toc,.volver{display:none}
+    .parte{page-break-before:always}
+    .tabla-scroll{overflow:visible}
+    table{min-width:0;font-size:.7rem}
+  }
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <div class="kicker">Guía Técnica · Serie completa</div>
+  <h1>Sistema de Gestión Ambiental Minero bajo ISO 14001:2026</h1>
+  <p>Las tres fases del ciclo PHVA aplicadas a la operación minera en Colombia: planificar, hacer, verificar y actuar.</p>
+  <div class="autor-portada">
+    <strong>Sergio Fajardo — Ingeniero Geólogo, Esp. Gestión Ambiental</strong>
+    <span>Mapzy S.A.S. · Sector minero colombiano · 2026</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ================= ÍNDICE ================= -->
+<nav class="toc" id="indice">
+  <h2>Contenido</h2>
+  <ol>
+    <li>
+      <a href="#parte1">Parte 1 — Planificar un Sistema de Gestión Ambiental Minero</a>
+      <ul>
+        <li><a href="#p1-cambios">Qué cambió en la planificación con la edición 2026</a></li>
+        <li><a href="#p1-contexto">Contexto de la organización y partes interesadas</a></li>
+        <li><a href="#p1-aspectos">Aspectos, impactos y el criterio de significancia</a></li>
+        <li><a href="#p1-legal">La matriz legal minera: identificar no es cumplir</a></li>
+        <li><a href="#p1-errores">Cinco errores que cuestan una no conformidad</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#parte2">Parte 2 — Implementar el sistema: la fase Hacer</a>
+      <ul>
+        <li><a href="#p2-liderazgo">Liderazgo: donde fracasan las implementaciones</a></li>
+        <li><a href="#p2-competencia">Competencia, toma de conciencia y comunicación</a></li>
+        <li><a href="#p2-objetivos">De aspecto significativo a programa con indicador</a></li>
+        <li><a href="#p2-control">Control operacional en el frente de trabajo</a></li>
+        <li><a href="#p2-cambio">Gestión del cambio: el requisito nuevo</a></li>
+        <li><a href="#p2-contratistas">Contratistas: procesos proporcionados externamente</a></li>
+        <li><a href="#p2-emergencias">Preparación y respuesta ante emergencias</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#parte3">Parte 3 — Verificar y Actuar: auditoría, mejora y certificación</a>
+      <ul>
+        <li><a href="#p3-medicion">Seguimiento y medición: qué vale la pena medir</a></li>
+        <li><a href="#p3-legal">Evaluación del cumplimiento legal</a></li>
+        <li><a href="#p3-auditoria">Auditoría interna: programa, independencia y chequeo</a></li>
+        <li><a href="#p3-revision">Revisión por la dirección</a></li>
+        <li><a href="#p3-nc">No conformidades, causa raíz y acción correctiva</a></li>
+        <li><a href="#p3-mejora">Mejora continua como resultado</a></li>
+        <li><a href="#p3-cierre">El cierre minero como obligación del ciclo de vida</a></li>
+        <li><a href="#p3-certificacion">La ruta a la certificación en Colombia</a></li>
+      </ul>
+    </li>
+  </ol>
+</nav>
+
+<!-- ================= PARTE 1 ================= -->
+<article class="parte" id="parte1">
+  <div class="etiqueta">Parte 1 de 3 · Planificar</div>
+  <h1 class="titulo">Planificar un Sistema de Gestión Ambiental Minero bajo ISO 14001</h1>
+
+  <div class="copete">
+    <p>La edición 2026 de ISO 14001 reescribió las reglas de la planificación ambiental: ahora exige considerar el cambio climático y la biodiversidad al definir el contexto de la organización. Para un titular minero en Colombia, eso significa reconstruir la matriz de aspectos e impactos y la matriz legal sobre bases distintas a las que venía usando.</p>
+  </div>
+
+  <div class="firma">
+    <div class="avatar">SF</div>
+    <div>
+      <div class="nombre">Sergio Fajardo — Ingeniero Geólogo, Esp. Gestión Ambiental</div>
+      <div class="meta">Mapzy S.A.S. · ISO 14001:2026 · Sector minero colombiano</div>
+    </div>
+  </div>
+
+  <p>El 15 de abril de 2026 se publicó una nueva edición de <strong>ISO 14001</strong>, la norma internacional de sistemas de gestión ambiental. Reemplaza a la edición de 2015 que rigió durante una década y que hoy sostiene la mayoría de los sistemas certificados en Colombia.</p>
+  <p>Para una operación minera esto no es un trámite documental. La norma revisada pide que la planificación ambiental deje de ser un anexo del expediente de licenciamiento y pase a ser un instrumento de decisión sobre el frente de explotación, la cadena de proveedores y el cierre.</p>
+  <p>Esta es la primera de tres entregas dedicadas a la fase <strong>Planificar</strong> del ciclo PHVA: contexto de la organización, partes interesadas, aspectos e impactos, y matriz legal. Las entregas siguientes abordarán <em>Hacer</em> y <em>Verificar–Actuar</em>.</p>
+
+  <h2 id="p1-cambios">Qué cambió en la planificación con la edición 2026</h2>
+  <p>Los fundamentos siguen intactos: enfoque por procesos, ciclo PHVA, pensamiento basado en riesgos y mejora continua. Lo que se movió es el nivel de exigencia sobre cómo se planifica y qué evidencia debe existir detrás de cada decisión.</p>
+
+  <div class="dos-col">
+    <div class="caja">
+      <div class="caja-titulo">Contexto ampliado</div>
+      <p>Ahora deben considerarse de forma explícita la contaminación, la disponibilidad de recursos naturales, el <strong>cambio climático</strong>, la <strong>biodiversidad</strong> y la salud de los ecosistemas.</p>
+    </div>
+    <div class="caja">
+      <div class="caja-titulo">Gestión del cambio</div>
+      <p>Requisito nuevo. Los cambios que puedan afectar al sistema deben planificarse, no improvisarse: maquinaria, insumos, proveedores, tecnología o procesos.</p>
+    </div>
+    <div class="caja">
+      <div class="caja-titulo">Ciclo de vida reforzado</div>
+      <p>El alcance se extiende a proveedores, transporte y destino final. No exige un análisis de ciclo de vida completo: exige una <em>perspectiva</em> documentada.</p>
+    </div>
+    <div class="caja">
+      <div class="caja-titulo">Cadena de valor</div>
+      <p>Los antes llamados procesos externalizados pasan a denominarse procesos proporcionados externamente, con responsabilidad ampliada del titular.</p>
+    </div>
+  </div>
+
+  <p>Las organizaciones ya certificadas conservan la validez de su certificado durante el período de transición, previsto en aproximadamente tres años. La fecha definitiva la fijará el organismo internacional de acreditación y, en Colombia, el Organismo Nacional de Acreditación (ONAC) la comunicará a los organismos certificadores. Esperar esa fecha para empezar el análisis de brechas es la decisión más costosa posible.</p>
+
+  <h2 id="p1-contexto">Contexto de la organización y partes interesadas</h2>
+  <p>El punto de partida es determinar las cuestiones internas y externas que afectan los resultados del sistema. En minería la herramienta más práctica sigue siendo una matriz DOFA de enfoque estrictamente ambiental, no comercial.</p>
+
+  <h3>Matriz DOFA ambiental</h3>
+  <div class="tabla-scroll">
+    <table>
+      <thead><tr><th>Debilidades (internas)</th><th>Fortalezas (internas)</th></tr></thead>
+      <tbody>
+        <tr><td>Ausencia de método sistemático para valorar aspectos e impactos</td><td>Título minero e instrumento ambiental vigentes</td></tr>
+        <tr><td>Aguas de escorrentía y bombeo sin control de sedimentos</td><td>Conocimiento geológico detallado del yacimiento</td></tr>
+        <tr><td>Manejo de estériles y botaderos sin criterio de estabilidad geotécnica</td><td>Compromiso de la alta dirección con el desempeño ambiental</td></tr>
+        <tr><td>Personal operativo sin formación ambiental formal</td><td>Cartografía y levantamientos topográficos actualizados</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tabla-scroll">
+    <table>
+      <thead><tr><th>Amenazas (externas)</th><th>Oportunidades (externas)</th></tr></thead>
+      <tbody>
+        <tr><td>Medidas sancionatorias de la autoridad ambiental competente</td><td>Acceso a mercados que exigen certificación ambiental</td></tr>
+        <tr><td>Restricciones de uso del suelo derivadas del ordenamiento territorial</td><td>Reúso de aguas de bombeo en procesos y control de vías</td></tr>
+        <tr><td>Conflictividad social por afectación de fuentes hídricas</td><td>Restauración ecológica como activo del plan de cierre</td></tr>
+        <tr><td>Variabilidad climática sobre la estabilidad de taludes</td><td>Aprovechamiento de estériles como material de construcción</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Enseguida se caracterizan las partes interesadas pertinentes y se separa lo que <em>necesitan</em> (requisitos exigibles) de lo que <em>esperan</em> (expectativas legítimas sin fuerza vinculante). Confundir ambas columnas es el error más frecuente en esta etapa.</p>
+
+  <h3>Matriz de partes interesadas</h3>
+  <div class="tabla-scroll">
+    <table>
+      <thead><tr><th>Parte interesada</th><th>Necesidades (requisitos)</th><th>Expectativas</th></tr></thead>
+      <tbody>
+        <tr><td class="destacado">Autoridad ambiental (ANLA o CAR)</td><td>Cumplimiento del instrumento ambiental, permisos y reportes de seguimiento</td><td>Reporte oportuno y trazable, sin requerimientos reiterados</td></tr>
+        <tr><td class="destacado">Agencia Nacional de Minería</td><td>Cumplimiento de las obligaciones del título minero</td><td>Operación técnica alineada con el programa de trabajos</td></tr>
+        <tr><td class="destacado">Comunidad del área de influencia</td><td>No afectación de fuentes hídricas, vías y calidad del aire</td><td>Información clara y participación efectiva en el cierre</td></tr>
+        <tr><td class="destacado">Trabajadores</td><td>Condiciones seguras y formación en manejo ambiental</td><td>Continuidad laboral y reconversión productiva al cierre</td></tr>
+        <tr><td class="destacado">Municipio y ordenamiento territorial</td><td>Compatibilidad con el uso del suelo definido en el POT o EOT</td><td>Aporte al desarrollo local y uso posminero del área</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="hint">Desliza la tabla horizontalmente →</div>
+
+  <h2 id="p1-aspectos">Aspectos, impactos y el criterio de significancia</h2>
+  <p>El aspecto ambiental es la causa: el elemento de la actividad que interactúa con el medio. El impacto es el efecto: el cambio resultante, adverso o benéfico. La distinción parece trivial hasta que se audita una matriz donde ambas columnas dicen lo mismo.</p>
+
+  <h3>Matriz de aspectos e impactos ambientales</h3>
+  <div class="tabla-scroll">
+    <table>
+      <thead><tr><th>Actividad</th><th>Aspecto (causa)</th><th>Impacto (efecto)</th><th>Componente</th></tr></thead>
+      <tbody>
+        <tr><td class="destacado">Descapote y remoción</td><td>Pérdida de cobertura vegetal y horizonte orgánico</td><td>Erosión, pérdida de hábitat y de biodiversidad local</td><td>Suelo / Biótico</td></tr>
+        <tr><td class="destacado">Perforación y voladura</td><td>Emisión de material particulado, ruido y vibración</td><td>Deterioro de la calidad del aire y molestia a la comunidad</td><td>Aire</td></tr>
+        <tr><td class="destacado">Bombeo y manejo de aguas</td><td>Vertimiento de aguas con sólidos suspendidos</td><td>Alteración de la calidad del recurso hídrico</td><td>Agua</td></tr>
+        <tr><td class="destacado">Disposición de estériles</td><td>Conformación de botaderos y cambio morfológico</td><td>Inestabilidad geotécnica y alteración del paisaje</td><td>Suelo / Paisaje</td></tr>
+        <tr><td class="destacado">Mantenimiento de equipos</td><td>Generación de aceites usados y envases contaminados</td><td>Contaminación de suelo y riesgo químico</td><td>Suelo / Salud</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Cómo se decide qué impacto es significativo</h3>
+  <p>Aquí es donde fallan la mayoría de los sistemas. La norma exige determinar los aspectos significativos, pero no impone un método: la organización debe definirlo, documentarlo y justificarlo. En Colombia el método más extendido es la matriz de importancia de Conesa Fernández-Vítora, que traduce criterios cualitativos en un valor comparable.</p>
+
+  <div class="formula">I = ± [ 3·IN + 2·EX + MO + PE + RV + SI + AC + EF + PR + MC ]</div>
+
+  <p>La naturaleza fija el signo y diez atributos alimentan el cálculo: intensidad y extensión pesan más que los demás, seguidas de momento, persistencia, reversibilidad, sinergia, acumulación, efecto, periodicidad y recuperabilidad. El resultado se ubica entre 13 y 100.</p>
+
+  <div class="rangos">
+    <div class="rango r1"><div class="n">13–24</div><div class="t">Irrelevante</div></div>
+    <div class="rango r2"><div class="n">25–49</div><div class="t">Moderado</div></div>
+    <div class="rango r3"><div class="n">50–74</div><div class="t">Severo</div></div>
+    <div class="rango r4"><div class="n">75–100</div><div class="t">Crítico</div></div>
+  </div>
+
+  <p>El umbral de significancia es una decisión de la organización, no un dato de la norma. Fijarlo en moderado amplía el alcance del sistema y exige más recursos; fijarlo en severo lo concentra en lo material pero deja expuesta a la operación si el criterio no está bien sustentado. Lo que un auditor revisa no es el número elegido, sino la coherencia entre ese umbral, los objetivos ambientales y los controles operacionales que se derivan de él.</p>
+
+  <h2 id="p1-legal">La matriz legal minera: identificar no es cumplir</h2>
+  <p>La norma separa dos obligaciones que suelen confundirse: determinar los requisitos legales aplicables, por un lado, y evaluar periódicamente su cumplimiento, por otro. Una empresa puede tener cincuenta normas listadas y aun así levantar una no conformidad, porque la lista no es la evidencia.</p>
+  <p>El método correcto parte de los aspectos ambientales, no de la ley. Para cada aspecto se busca la norma que lo regula, se traduce en una obligación concreta, se define cómo se cumple, qué documento lo prueba y quién responde. Si una norma no aplica, se deja constancia escrita de por qué.</p>
+
+  <h3>Matriz legal ambiental — sector minero</h3>
+  <div class="tabla-scroll">
+    <table>
+      <thead><tr><th>Norma</th><th>Materia</th><th>Obligación típica en minería</th></tr></thead>
+      <tbody>
+        <tr><td class="destacado">Ley 685 de 2001</td><td>Código de Minas</td><td>Obligaciones del título minero, incluido el plan de cierre y abandono</td></tr>
+        <tr><td class="destacado">Decreto 1076 de 2015</td><td>Sector ambiente</td><td>Licenciamiento, permisos y régimen de residuos peligrosos (Título 6)</td></tr>
+        <tr><td class="destacado">Resolución 631 de 2015</td><td>Vertimientos</td><td>Parámetros y límites máximos permisibles en vertimientos puntuales</td></tr>
+        <tr><td class="destacado">Ley 373 de 1997</td><td>Recurso hídrico</td><td>Programa para el uso eficiente y ahorro del agua</td></tr>
+        <tr><td class="destacado">Resolución 909 de 2008</td><td>Emisiones atmosféricas</td><td>Estándares para fuentes fijas (modificada por las Res. 1309 de 2010 y 2267 de 2018)</td></tr>
+        <tr><td class="destacado">Resolución 2184 de 2019</td><td>Residuos</td><td>Código de colores para separación en la fuente</td></tr>
+        <tr><td class="destacado">Decreto 0742 de 2026</td><td>Cierre minero</td><td>Cierre como fase obligatoria del ciclo de vida del proyecto</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="aviso">
+    <strong>Advertencia sobre normas derogadas</strong>
+    Un error habitual es citar la Ley 1382 de 2010 como reforma vigente del Código de Minas. Fue declarada inexequible por la Corte Constitucional mediante la Sentencia C-366 de 2011 por ausencia de consulta previa, y los artículos que modificaba perdieron vigencia. Una matriz legal que la incluya como norma aplicable revela que fue copiada, no construida.
+  </div>
+
+  <h3>Quién es la autoridad competente</h3>
+  <p>Antes de armar la matriz hay que resolver una pregunta previa: ante quién responde el proyecto. La competencia se define por volumen de producción, y determina si el interlocutor es la Autoridad Nacional de Licencias Ambientales o la corporación autónoma regional.</p>
+
+  <blockquote>
+    <p>Un proyecto de explotación de carbón requiere licencia ambiental de competencia de la ANLA cuando la explotación proyectada es mayor o igual a <strong>800.000 toneladas por año</strong>. Para minerales metálicos y piedras preciosas el umbral es de <strong>2.000.000 de toneladas anuales</strong> de remoción total de material útil y estéril, conforme al Decreto 1076 de 2015.</p>
+  </blockquote>
+
+  <p>Por debajo de esos umbrales la competencia recae en la corporación autónoma regional. La diferencia no es menor: cambia el interlocutor, los tiempos de trámite y los términos de referencia aplicables al estudio de impacto ambiental.</p>
+
+  <h2 id="p1-errores">Cinco errores que cuestan una no conformidad</h2>
+  <div class="lista-num">
+    <div class="item"><div class="t">1. Copiar una matriz de otra operación</div><div class="d">Cada yacimiento tiene método de explotación, hidrogeología y entorno distintos. Una matriz heredada describe una realidad que no existe en el sitio.</div></div>
+    <div class="item"><div class="t">2. Listar normas sin evaluar cumplimiento</div><div class="d">Sin columna de evidencia y sin estado asignado, la matriz legal es un inventario, no un control.</div></div>
+    <div class="item"><div class="t">3. Definir el umbral de significancia sin sustento</div><div class="d">El número elegido debe poder explicarse. Un umbral fijado para reducir el alcance del sistema se detecta en la primera auditoría.</div></div>
+    <div class="item"><div class="t">4. Olvidar los otros requisitos</div><div class="d">Compromisos con comunidades, exigencias de clientes y condiciones de los permisos obligan igual que la ley.</div></div>
+    <div class="item"><div class="t">5. No actualizar tras un cambio operativo</div><div class="d">El avance del frente, un nuevo botadero o un cambio de proveedor modifican los aspectos. El requisito de gestión del cambio vuelve esto exigible.</div></div>
+  </div>
+
+  <p>La planificación bien hecha no produce un archivo: produce criterios de decisión. Cuando la matriz de aspectos determina dónde se invierte y la matriz legal anticipa el requerimiento antes de que llegue, el sistema dejó de ser documental.</p>
+
+  <h2>Metodología e Inteligencia Territorial Mapzy</h2>
+  <div class="cierre-metodo">
+    <p>Metodología e Inteligencia Territorial Mapzy: En Mapzy combinamos análisis de sensores remotos, cartografía geoespacial y normatividad técnica ambiental para garantizar viabilidad y continuidad en cada proyecto territorial en Colombia.</p>
+  </div>
+
+  <p class="pie-parte">
+    Documento elaborado con base en la edición 2026 de la norma ISO 14001 y en la normatividad ambiental y minera vigente en la República de Colombia.<br>
+    Las referencias a la norma se describen por su contenido; su aplicación concreta debe validarse caso a caso contra el texto oficial vigente.
+  </p>
+  <a class="volver" href="#indice">↑ Volver al índice</a>
+</article>
+
+<hr class="parte-sep">
+
+<!-- ================= PARTE 2 ================= -->
+<article class="parte" id="parte2">
+  <div class="etiqueta">Parte 2 de 3 · Hacer</div>
+  <h1 class="titulo">Implementar el Sistema de Gestión Ambiental Minero: la fase Hacer</h1>
+
+  <div class="copete">
+    <p>Entre la matriz de aspectos y el desempeño ambiental real hay una distancia que ningún documento cubre por sí solo. La fase Hacer es donde el sistema se gana o se pierde: liderazgo que asigna recursos, personal competente, controles que operan en el frente y contratistas que responden bajo las mismas reglas.</p>
+  </div>
+
+  <div class="firma">
+    <div class="avatar">SF</div>
+    <div>
+      <div class="nombre">Sergio Fajardo — Ingeniero Geólogo, Esp. Gestión Ambiental</div>
+      <div class="meta">Mapzy S.A.S. · ISO 14001:2026 · Sector minero colombiano</div>
+    </div>
+  </div>
+
+  <p>La planificación deja una lista de aspectos significativos y un conjunto de obligaciones legales. Nada de eso modifica por sí solo una tonelada de estéril ni un litro de agua de contacto. La fase Hacer del ciclo PHVA es la que convierte ese diagnóstico en operación.</p>
+  <p>En términos de la norma, esta fase concentra los capítulos de apoyo y operación, junto con los objetivos ambientales que vienen de la planificación. Es también donde la edición 2026 introdujo sus exigencias más incómodas para el sector minero.</p>
+
+  <h2 id="p2-liderazgo">Liderazgo: donde fracasan la mayoría de las implementaciones</h2>
+  <p>La norma asigna a la alta dirección la responsabilidad y la rendición de cuentas sobre la eficacia del sistema. No es una declaración protocolaria: significa que la gerencia responde por el desempeño ambiental igual que responde por producción o costos.</p>
+  <p>La edición 2026 refuerza este punto. Amplía la responsabilidad del liderazgo hacia funciones no directivas y pide que las consideraciones ambientales se integren en la cultura de la organización, no solo en su organigrama.</p>
+
+  <div class="caja">
+    <div class="caja-titulo">Señales de que el liderazgo es real, no declarativo</div>
+    <ul>
+      <li>El presupuesto ambiental está aprobado y separado del rubro de contingencias</li>
+      <li>El coordinador ambiental tiene autoridad para detener una actividad, no solo para reportarla</li>
+      <li>Los indicadores ambientales se revisan en el mismo comité donde se revisa producción</li>
+      <li>Las funciones ambientales están asignadas por escrito y son conocidas en el frente de trabajo</li>
+    </ul>
+  </div>
+
+  <p>La asignación de roles y responsabilidades es un requisito explícito. En minería suele fallar por una razón concreta: se nombra un responsable ambiental sin desprender de él ninguna autoridad operativa, con lo cual el cargo existe en el papel y no en el turno.</p>
+
+  <h2 id="p2-competencia">Competencia, toma de conciencia y comunicación</h2>
+  <p>El sistema exige que quien realiza tareas con impacto ambiental significativo sea competente por educación, formación o experiencia. Competencia no equivale a asistencia: una lista de firmas no demuestra que el operario sepa qué hacer ante un derrame.</p>
+
+  <div class="tabla-scroll">
+    <table>
+      <thead><tr><th>Concepto</th><th>Qué significa en la práctica</th></tr></thead>
+      <tbody>
+        <tr><td class="destacado">Competencia</td><td>Capacidad demostrable de aplicar conocimientos. Se evidencia con evaluación, no con convocatoria.</td></tr>
+        <tr><td class="destacado">Toma de conciencia</td><td>Que cada persona sepa qué aspectos significativos genera su tarea y qué consecuencia tiene incumplir.</td></tr>
+        <tr><td class="destacado">Comunicación</td><td>Definir qué se comunica, cuándo, a quién y por qué medio. Aplica hacia adentro y hacia afuera.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>La comunicación externa es el punto más descuidado en operaciones mineras. La organización debe establecer qué informa a la autoridad ambiental, a la comunidad del área de influencia y a los contratistas, y conservar evidencia de haberlo hecho. En un territorio con conflictividad social, este proceso vale más que cualquier procedimiento interno.</p>
+
+  <h3>Información documentada: menos papel, mejor papel</h3>
+  <p>La edición 2026 aclaró qué debe documentarse y qué debe simplemente estar disponible como evidencia de implementación. Es una invitación explícita a reducir volumen. El error clásico es el inverso: sistemas con doscientos procedimientos que nadie consulta y ningún registro que demuestre operación real.</p>
+
+  <div class="tabla-scroll">
+    <table>
+      <thead><tr><th>Documentar siempre</th><th>Rara vez necesario</th></tr></thead>
+      <tbody>
+        <tr><td>Alcance del sistema y política ambiental</td><td>Procedimientos que replican el texto de la norma</td></tr>
+        <tr><td>Matriz de aspectos e impactos y criterio de significancia</td><td>Manuales que describen tareas evidentes del oficio</td></tr>
+        <tr><td>Matriz legal con evidencia y estado de cumplimiento</td><td>Formatos duplicados entre áreas</td></tr>
+        <tr><td>Objetivos, programas y resultados de indicadores</td><td>Actas sin decisiones ni responsables</td></tr>
+        <tr><td>Registros de monitoreo, calibración y disposición de residuos</td><td>Versiones impresas de documentos ya controlados</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="p2-objetivos">De aspecto significativo a programa con indicador</h2>
+  <p>Cada aspecto significativo identificado en la planificación debe derivar en un objetivo medible, una meta con plazo, un programa que asigne recursos y un indicador que permita verificar avance. La cadena completa es lo que un auditor recorre hacia atrás.</p>
+  <p>La edición 2026 desplaza el énfasis del proceso hacia el resultado: importa menos que el programa exista y más que el desempeño ambiental mejore de forma demostrable.</p>
+
+  <div class="tabla-scroll">
+    <table>
+      <thead><tr><th>Aspecto significativo</th><th>Objetivo</th><th>Programa</th><th>Indicador</th></tr></thead>
+      <tbody>
+        <tr><td class="destacado">Vertimiento de aguas de contacto con sólidos suspendidos</td><td>Asegurar la calidad del efluente antes de su descarga</td><td>Programa de manejo de aguas y sedimentadores</td><td>Porcentaje de caracterizaciones dentro de los parámetros exigidos</td></tr>
+        <tr><td class="destacado">Emisión de material particulado en vías y frentes</td><td>Reducir la dispersión de partículas en el área de influencia</td><td>Programa de control de emisiones fugitivas</td><td>Frecuencia de riego por kilómetro de vía y resultados de monitoreo</td></tr>
+        <tr><td class="destacado">Conformación de botaderos de estéril</td><td>Garantizar estabilidad geotécnica y revegetalización progresiva</td><td>Programa de manejo de estériles y cierre progresivo</td><td>Hectáreas intervenidas frente a hectáreas restauradas</td></tr>
+        <tr><td class="destacado">Generación de residuos peligrosos en mantenimiento</td><td>Asegurar disposición final con gestor autorizado</td><td>Programa de gestión integral de RESPEL</td><td>Kilogramos entregados con certificado sobre kilogramos generados</td></tr>
+        <tr><td class="destacado">Consumo de combustible en maquinaria</td><td>Mejorar la eficiencia energética de la flota</td><td>Programa de mantenimiento preventivo y eficiencia</td><td>Galones consumidos por tonelada movida</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="hint">Desliza la tabla horizontalmente →</div>
+
+  <p>Las metas deben tener número y plazo. Un objetivo redactado como propósito general no es auditable: reducir el consumo de agua no dice nada; reducirlo en un porcentaje definido por tonelada producida en un horizonte determinado sí puede verificarse.</p>
+
+  <h2 id="p2-control">Control operacional en el frente de trabajo</h2>
+  <p>El control operacional consiste en establecer criterios para los procesos que generan impactos significativos y verificar que se ejecuten conforme a ellos. En una operación minera son cinco frentes recurrentes.</p>
+
+  <div class="lista-num">
+    <div class="item"><div class="t">Manejo de estériles</div><div class="d">Diseño geotécnico del botadero, control de taludes y bermas, y revegetalización progresiva de terrazas ya conformadas.</div></div>
+    <div class="item"><div class="t">Aguas de contacto</div><div class="d">Canales perimetrales de desviación, sedimentadores dimensionados, y caracterización por laboratorio acreditado ante el IDEAM.</div></div>
+    <div class="item"><div class="t">Material particulado</div><div class="d">Riego programado de vías internas, control de velocidad, carpado de volquetas y humectación en puntos de transferencia.</div></div>
+    <div class="item"><div class="t">Residuos peligrosos</div><div class="d">Bodega con diques de contención, rotulado conforme al Sistema Globalmente Armonizado, hojas de seguridad y kit antiderrame.</div></div>
+    <div class="item"><div class="t">Combustibles y aceites</div><div class="d">Almacenamiento con contención secundaria, superficie impermeabilizada y protocolo de trasiego con bandeja.</div></div>
+  </div>
+
+  <p>Cada control debe tener un responsable, una frecuencia y un registro. Un criterio operacional sin evidencia de aplicación equivale, ante una auditoría, a no tenerlo.</p>
+
+  <h2 id="p2-cambio">Gestión del cambio: el requisito nuevo de la edición 2026</h2>
+  <p>La edición 2026 incorporó una cláusula específica para la planificación de los cambios. Exige que toda modificación que pueda afectar al sistema se planifique de forma estructurada, en lugar de resolverse sobre la marcha.</p>
+  <p>Ningún sector lo necesita tanto como el minero. La operación cambia de manera permanente: avanza el frente, se abre un botadero nuevo, se cambia el método de arranque, se contrata otro transportador, se sustituye un explosivo. Cada uno de esos movimientos altera aspectos ambientales, obligaciones legales y controles vigentes.</p>
+
+  <div class="caja">
+    <div class="caja-titulo">Disparadores de gestión del cambio en minería</div>
+    <ul>
+      <li>Avance o reubicación del frente de explotación</li>
+      <li>Apertura o ampliación de botaderos</li>
+      <li>Cambio de método de arranque o de voladura</li>
+      <li>Sustitución de insumos o sustancias químicas</li>
+      <li>Ingreso de un contratista nuevo</li>
+      <li>Modificación del sistema de manejo de aguas</li>
+      <li>Incorporación de maquinaria de mayor capacidad</li>
+      <li>Cambio en la ruta de transporte del mineral</li>
+    </ul>
+  </div>
+
+  <p>La implementación práctica es sencilla y rara: un formato breve que, ante cualquiera de esos disparadores, obligue a revisar si cambian los aspectos significativos, si aparece un requisito legal nuevo y si algún control queda obsoleto. Sin ese paso, la matriz de aspectos envejece en meses y el sistema describe una mina que ya no existe.</p>
+
+  <h2 id="p2-contratistas">Contratistas: procesos proporcionados externamente</h2>
+  <p>La edición 2026 reemplazó la noción de procesos externalizados por la de procesos proporcionados externamente. El cambio de término amplía el alcance: la responsabilidad del titular se extiende sobre productos y servicios de terceros, no solo sobre procesos que antes eran propios.</p>
+  <p>En minería esto toca el núcleo del modelo operativo. La voladura, el transporte del mineral, el mantenimiento de maquinaria y la disposición de residuos peligrosos suelen estar tercerizados, y es allí donde ocurren buena parte de los incidentes ambientales.</p>
+
+  <blockquote>
+    <p>Más de <strong>670.000 organizaciones certificadas</strong> en el mundo utilizan ISO 14001 como marco de gestión ambiental, según la ISO Survey de 2024. La exigencia de la certificación se traslada cada vez más a lo largo de la cadena de suministro, y los contratistas mineros son el eslabón donde esa presión se hace visible primero.</p>
+  </blockquote>
+
+  <p>El control se ejerce en tres momentos: en la selección, incorporando criterios ambientales al pliego; en la contratación, trasladando obligaciones concretas al clausulado; y durante la ejecución, con inspecciones y verificación documental. Exigir la licencia vigente del gestor de residuos peligrosos es el ejemplo más simple y el que más se omite.</p>
+
+  <h2 id="p2-emergencias">Preparación y respuesta ante emergencias ambientales</h2>
+  <p>La organización debe establecer los procesos necesarios para prepararse y responder ante situaciones potenciales de emergencia con consecuencias ambientales. El requisito incluye probar periódicamente esa respuesta, no solo documentarla.</p>
+
+  <div class="tabla-scroll">
+    <table>
+      <thead><tr><th>Escenario</th><th>Qué exige</th></tr></thead>
+      <tbody>
+        <tr><td class="destacado">Derrame</td><td>Combustibles, aceites o reactivos. Requiere kit antiderrame accesible, personal entrenado y ruta de disposición del material contaminado.</td></tr>
+        <tr><td class="destacado">Falla de dique o piscina</td><td>Evento de baja probabilidad y consecuencia alta. Exige inspección estructural periódica y plan de contención aguas abajo.</td></tr>
+        <tr><td class="destacado">Incendio</td><td>En bodegas de combustible, depósitos de carbón o cobertura vegetal circundante. Requiere coordinación con autoridades locales.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>El simulacro no realizado es una de las no conformidades más frecuentes en auditoría. Documentar un plan de emergencias y no ejercitarlo produce exactamente el mismo resultado ambiental que no tenerlo, con el agravante de haber declarado que existe.</p>
+
+  <h2>Metodología e Inteligencia Territorial Mapzy</h2>
+  <div class="cierre-metodo">
+    <p>Metodología e Inteligencia Territorial Mapzy: En Mapzy combinamos análisis de sensores remotos, cartografía geoespacial y normatividad técnica ambiental para garantizar viabilidad y continuidad en cada proyecto territorial en Colombia.</p>
+  </div>
+
+  <p class="pie-parte">
+    Documento elaborado con base en la edición 2026 de la norma ISO 14001 y en la normatividad ambiental y minera vigente en la República de Colombia.<br>
+    Las referencias a la norma se describen por su contenido; su aplicación concreta debe validarse caso a caso contra el texto oficial vigente.
+  </p>
+  <a class="volver" href="#indice">↑ Volver al índice</a>
+</article>
+
+<hr class="parte-sep">
+
+<!-- ================= PARTE 3 ================= -->
+<article class="parte" id="parte3">
+  <div class="etiqueta">Parte 3 de 3 · Verificar y Actuar</div>
+  <h1 class="titulo">Verificar y Actuar: auditoría, mejora y certificación del SGA minero</h1>
+
+  <div class="copete">
+    <p>Un sistema de gestión ambiental solo demuestra que funciona cuando alguien lo audita y encuentra hallazgos que se corrigen de raíz. Esta entrega cierra la serie con lo que separa un sistema certificable de uno documental: medición útil, evaluación del cumplimiento legal, auditoría interna y decisiones que cambian la operación.</p>
+  </div>
+
+  <div class="firma">
+    <div class="avatar">SF</div>
+    <div>
+      <div class="nombre">Sergio Fajardo — Ingeniero Geólogo, Esp. Gestión Ambiental</div>
+      <div class="meta">Mapzy S.A.S. · ISO 14001:2026 · Sector minero colombiano</div>
+    </div>
+  </div>
+
+  <p>Las dos primeras fases del ciclo dejan una operación con criterios definidos y controles funcionando. Falta lo que la norma considera el mecanismo de aprendizaje: medir, comparar contra lo planificado y corregir lo que no está sirviendo.</p>
+  <p>La edición 2026 endureció precisamente esta parte. Pide programas de auditoría documentados con objetivos definidos, una revisión por la dirección más estructurada y un desplazamiento del énfasis desde el cumplimiento del proceso hacia el resultado ambiental demostrable.</p>
+
+  <h2 id="p3-medicion">Seguimiento y medición: qué vale la pena medir</h2>
+  <p>La organización debe determinar qué necesita seguimiento, con qué métodos y con qué frecuencia. La trampa habitual es medir lo fácil en lugar de lo significativo: se llenan tableros con datos que nadie usa para decidir.</p>
+  <p>Un indicador útil se reconoce porque alguien cambia algo cuando se desvía. Si el número sube o baja y nadie hace nada distinto, ese indicador es relleno y conviene eliminarlo.</p>
+
+  <div class="tabla-scroll">
+    <table>
+      <thead><tr><th>Indicador útil</th><th>Indicador de relleno</th></tr></thead>
+      <tbody>
+        <tr><td>Caracterizaciones del efluente dentro de los parámetros exigidos, sobre el total realizado</td><td>Número de muestras tomadas en el mes</td></tr>
+        <tr><td>Hectáreas restauradas frente a hectáreas intervenidas acumuladas</td><td>Número de árboles sembrados</td></tr>
+        <tr><td>Residuos peligrosos entregados con certificado, sobre residuos generados</td><td>Kilogramos totales de residuos producidos</td></tr>
+        <tr><td>Personal evaluado y aprobado en el control ambiental de su tarea</td><td>Horas de capacitación dictadas</td></tr>
+        <tr><td>Cambios operativos que pasaron por evaluación ambiental previa</td><td>Número de reuniones del comité ambiental</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="caja">
+    <div class="caja-titulo">Calibración: el detalle que invalida los datos</div>
+    <p>Los equipos de seguimiento deben estar calibrados o verificados, y esa condición debe poder demostrarse. Un resultado de monitoreo obtenido con un equipo sin certificado vigente no sirve como evidencia, por correcta que sea la medición. Aplica a equipos propios y también a los laboratorios contratados, que deben contar con la acreditación correspondiente ante el IDEAM.</p>
+  </div>
+
+  <h2 id="p3-legal">Evaluación del cumplimiento legal</h2>
+  <p>Este es uno de los requisitos que más no conformidades genera, y la causa casi siempre es la misma: la organización confunde tener identificada la norma con haber verificado que la cumple. Son dos obligaciones distintas, como vimos al construir la matriz legal en la primera entrega.</p>
+  <p>Evaluar el cumplimiento significa recorrer la matriz requisito por requisito y asignar un estado respaldado por evidencia objetiva: el permiso vigente, el informe de laboratorio, el certificado de disposición, el soporte del reporte presentado.</p>
+
+  <div class="tabla-scroll">
+    <table>
+      <thead><tr><th>Estado</th><th>Qué significa</th><th>Qué dispara</th></tr></thead>
+      <tbody>
+        <tr><td class="destacado">Cumple</td><td>La obligación se cumple y existe evidencia disponible</td><td>Conservar y mantener actualizada la evidencia</td></tr>
+        <tr><td class="destacado">Cumplimiento parcial</td><td>Se cumple en parte, o la evidencia está incompleta</td><td>Plan de acción con responsable y plazo</td></tr>
+        <tr><td class="destacado">No cumple</td><td>La obligación no se cumple</td><td>No conformidad y acción correctiva inmediata</td></tr>
+        <tr><td class="destacado">No aplica</td><td>El requisito no se relaciona con ningún aspecto de la operación</td><td>Justificación escrita de la no aplicabilidad</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>La frecuencia debe definirse en el procedimiento y ser suficiente para detectar un incumplimiento antes de que lo detecte la autoridad. En operaciones mineras conviene además evaluar cada vez que cambie el instrumento ambiental, se otorgue un permiso nuevo o se modifique la normatividad aplicable.</p>
+
+  <h2 id="p3-auditoria">Auditoría interna: programa, independencia y lista de chequeo</h2>
+  <p>La edición 2026 elevó el estándar de este requisito. Ya no basta con ejecutar auditorías: exige un programa documentado y objetivos definidos para cada ejercicio. Auditar por costumbre, sin objetivo declarado, dejó de ser suficiente.</p>
+
+  <div class="tabla-scroll">
+    <table>
+      <thead><tr><th>Elemento</th><th>Qué exige</th></tr></thead>
+      <tbody>
+        <tr><td class="destacado">Programa</td><td>Documentado, con alcance, frecuencia y criterios. Debe priorizar los procesos de mayor impacto ambiental y los hallazgos previos.</td></tr>
+        <tr><td class="destacado">Competencia</td><td>El auditor debe conocer la norma y la operación minera. Un auditor que no distingue un estéril de un mineral no detecta lo relevante.</td></tr>
+        <tr><td class="destacado">Independencia</td><td>Nadie audita su propio trabajo. En operaciones pequeñas se resuelve con auditores cruzados entre áreas o con apoyo externo.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Recorrido de verificación en una operación minera</h3>
+  <p>La lista de chequeo debe recorrer todo el sistema, no solo la parte operativa. Este es un extracto del tipo de verificación que se aplica en campo, con ejemplos de hallazgos reales.</p>
+
+  <div class="tabla-scroll">
+    <table>
+      <thead><tr><th>Requisito verificado</th><th>Resultado</th><th>Observación de auditoría</th></tr></thead>
+      <tbody>
+        <tr><td class="destacado">Contexto y partes interesadas</td><td class="ok">Conforme</td><td>DOFA ambiental documentada e identificación de comunidad del área de influencia</td></tr>
+        <tr><td class="destacado">Política ambiental y roles</td><td class="ok">Conforme</td><td>Política aprobada y divulgada; coordinador ambiental designado por escrito</td></tr>
+        <tr><td class="destacado">Aspectos e impactos</td><td class="ok">Conforme</td><td>Matriz elaborada con criterio de significancia documentado y justificado</td></tr>
+        <tr><td class="destacado">Requisitos legales</td><td class="ok">Conforme</td><td>Matriz legal actualizada con evidencia por requisito</td></tr>
+        <tr><td class="destacado">Competencia del personal</td><td class="nc">No conformidad</td><td>Falta formación evaluada al personal de mantenimiento sobre manejo de residuos peligrosos y sustancias químicas</td></tr>
+        <tr><td class="destacado">Control operacional</td><td class="ok">Conforme</td><td>Criterios de manejo de estériles y aguas de contacto implementados con registro</td></tr>
+        <tr><td class="destacado">Respuesta ante emergencias</td><td class="nc">No conformidad</td><td>No se ha ejecutado el simulacro de derrame de combustible en la zona de almacenamiento</td></tr>
+        <tr><td class="destacado">Seguimiento y medición</td><td class="ok">Conforme</td><td>Monitoreos ejecutados con laboratorio acreditado y equipos con calibración vigente</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="hint">Desliza la tabla horizontalmente →</div>
+
+  <h2 id="p3-revision">Revisión por la dirección: decisión, no acta de trámite</h2>
+  <p>La alta dirección debe revisar el sistema a intervalos planificados. La edición 2026 estructuró mejor qué entra y qué debe salir de esa revisión, con énfasis en la evaluación del desempeño ambiental real.</p>
+
+  <div class="dos-col">
+    <div class="caja">
+      <div class="caja-titulo">Entradas</div>
+      <ul>
+        <li>Resultados de auditorías internas y hallazgos abiertos</li>
+        <li>Estado de la evaluación del cumplimiento legal</li>
+        <li>Desempeño de los indicadores frente a las metas</li>
+        <li>Comunicaciones de comunidades y autoridades</li>
+        <li>Cambios en el contexto, incluidos los ambientales</li>
+      </ul>
+    </div>
+    <div class="caja">
+      <div class="caja-titulo">Salidas</div>
+      <ul>
+        <li>Decisiones sobre oportunidades de mejora</li>
+        <li>Cambios necesarios en el sistema</li>
+        <li>Asignación concreta de recursos</li>
+        <li>Ajuste de objetivos y metas cuando no son alcanzables</li>
+        <li>Implicaciones para la dirección estratégica</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>La prueba de que la revisión fue real es simple: si del acta no salió ninguna decisión con responsable, recurso y fecha, la reunión no fue una revisión por la dirección. Fue una presentación.</p>
+
+  <h2 id="p3-nc">No conformidades, causa raíz y acción correctiva</h2>
+  <p>Aquí vive la confusión más extendida de todo el sistema. Corrección y acción correctiva no son lo mismo: la corrección elimina el problema visible; la acción correctiva elimina la causa que lo produjo, para que no vuelva.</p>
+
+  <div class="tabla-scroll">
+    <table>
+      <thead><tr><th>Hallazgo</th><th>Corrección</th><th>Acción correctiva</th></tr></thead>
+      <tbody>
+        <tr><td class="destacado">Derrame de aceite en el patio de maquinaria</td><td>Contener, recoger el suelo contaminado y disponerlo con gestor autorizado</td><td>Instalar contención secundaria y modificar el protocolo de trasiego que permitió el derrame</td></tr>
+        <tr><td class="destacado">Personal sin formación evaluada en manejo de residuos peligrosos</td><td>Dictar y evaluar la formación pendiente</td><td>Incorporar el requisito de competencia al proceso de inducción y a la contratación de personal nuevo</td></tr>
+        <tr><td class="destacado">Simulacro de emergencia no ejecutado</td><td>Programar y realizar el simulacro</td><td>Integrar los simulacros al cronograma anual con responsable asignado y seguimiento en comité</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Cómo llegar a la causa raíz</h3>
+  <p>Dos herramientas bastan para la mayoría de los casos. Los cinco porqués funcionan cuando la cadena causal es lineal: se pregunta por qué ocurrió, y sobre cada respuesta se vuelve a preguntar hasta llegar a una causa sobre la que sí se puede actuar.</p>
+
+  <div class="caja">
+    <div class="caja-titulo">Ejemplo: sedimentador desbordado</div>
+    <ol>
+      <li>¿Por qué se desbordó? Porque acumulaba sedimento por encima de su capacidad.</li>
+      <li>¿Por qué acumulaba tanto sedimento? Porque no se retiró en el momento previsto.</li>
+      <li>¿Por qué no se retiró? Porque no había una frecuencia definida de limpieza.</li>
+      <li>¿Por qué no había frecuencia definida? Porque el control operacional no la especificaba.</li>
+      <li>¿Por qué no la especificaba? Porque se redactó antes de ampliar el frente y nunca se revisó.</li>
+    </ol>
+    <p>La causa raíz no es el desborde ni la falta de limpieza: es la ausencia de gestión del cambio cuando la operación creció. Corregir solo el desborde garantiza que se repita.</p>
+  </div>
+
+  <p>El diagrama de Ishikawa sirve cuando concurren varias causas. Agrupa los factores en categorías —método, maquinaria, mano de obra, materiales, medio ambiente y medición— y ayuda a ver que un hallazgo rara vez tiene un único origen.</p>
+  <p>Toda acción correctiva debe cerrarse con una verificación de eficacia. Cerrar el hallazgo el mismo día en que se ejecuta la acción es un error frecuente: sin dejar transcurrir un ciclo operativo no hay forma de saber si la causa quedó eliminada.</p>
+
+  <h2 id="p3-mejora">Mejora continua como resultado, no como declaración</h2>
+  <p>La norma pide mejorar de manera continua la conveniencia, adecuación y eficacia del sistema para elevar el desempeño ambiental. La edición 2026 refuerza que la mejora debe poder demostrarse con datos, no afirmarse en una política.</p>
+
+  <div class="caja">
+    <div class="caja-titulo">Evidencias de mejora en una operación minera</div>
+    <ul>
+      <li>Reducción sostenida de sólidos en el efluente</li>
+      <li>Aumento del área restaurada frente a la intervenida</li>
+      <li>Disminución de hallazgos repetidos entre auditorías</li>
+      <li>Menor consumo de combustible por tonelada movida</li>
+      <li>Reducción de incidentes ambientales de contratistas</li>
+      <li>Cierre progresivo ejecutado según cronograma</li>
+    </ul>
+  </div>
+
+  <h2 id="p3-cierre">El cierre minero como obligación del ciclo de vida</h2>
+  <p>Durante décadas el cierre fue el capítulo que se dejaba para el final y que muchas veces nunca llegaba, dejando pasivos ambientales y sociales en el territorio. Eso cambió en 2026.</p>
+
+  <blockquote>
+    <p>El <strong>Decreto 0742 del 9 de julio de 2026</strong> estableció la primera reglamentación integral para el cierre de minas en Colombia, articulando las competencias de los ministerios de Minas y Energía, Ambiente y Desarrollo Sostenible, y Trabajo. Con él, el cierre pasa a ser una fase obligatoria del ciclo de vida de todo proyecto minero, con obligaciones técnicas, ambientales, sociales, laborales y financieras.</p>
+  </blockquote>
+
+  <p>La norma reconoce distintas modalidades —progresivo, temporal, anticipado, final y un cierre técnico gradual para la pequeña minería y los procesos de formalización— y contempla el seguimiento posterior al cierre. También incorpora garantías financieras y planes de transición laboral con acompañamiento institucional.</p>
+
+  <div class="aviso">
+    <strong>Por qué esto le importa a su sistema de gestión</strong>
+    El plan de cierre deja de ser un anexo del expediente y pasa a ser un instrumento vivo que se actualiza de forma periódica. Un sistema de gestión ambiental con cierre progresivo documentado, indicadores de restauración y control sobre contratistas llega a esa exigencia con la evidencia ya construida. Uno documental tiene que empezar de cero.
+  </div>
+
+  <h2 id="p3-certificacion">La ruta a la certificación en Colombia</h2>
+  <p>La certificación la otorga un organismo de certificación, no la organización ni su consultor. En Colombia esos organismos son acreditados por el Organismo Nacional de Acreditación de Colombia conforme a la norma internacional aplicable a organismos que auditan y certifican sistemas de gestión.</p>
+
+  <div class="lista-num">
+    <div class="item"><div class="t">Auditoría de Etapa 1</div><div class="d">Revisión documental y de preparación. Verifica que el sistema esté completo y que la organización esté lista para la evaluación en campo.</div></div>
+    <div class="item"><div class="t">Auditoría de Etapa 2</div><div class="d">Evaluación de la implementación y de la eficacia real del sistema en la operación. Es donde se levantan los hallazgos que condicionan la decisión.</div></div>
+    <div class="item"><div class="t">Certificado</div><div class="d">Se emite con vigencia de tres años tras un resultado satisfactorio de la Etapa 2.</div></div>
+    <div class="item"><div class="t">Auditorías de seguimiento</div><div class="d">Se ejecutan dentro del ciclo para verificar que el sistema se mantiene y mejora.</div></div>
+    <div class="item"><div class="t">Recertificación</div><div class="d">Al cierre del ciclo de tres años, para renovar la vigencia del certificado.</div></div>
+  </div>
+
+  <h3>Qué determina el costo</h3>
+  <p>No existe una tarifa pública comparable para el mercado colombiano, porque el precio se construye sobre variables propias de cada operación. Antes de pedir cotizaciones conviene tener claras estas seis: número de sitios y su dispersión geográfica, número de personas en el alcance, complejidad de los aspectos ambientales, existencia de vertimientos o residuos peligrosos, alcance definido para el sistema y grado de integración con otros sistemas de gestión ya certificados.</p>
+  <p>Cualquier cotización seria parte de esas variables para estimar los días de auditoría. Una cifra ofrecida sin conocerlas no es un precio: es un anzuelo.</p>
+
+  <h3>La transición a la edición 2026</h3>
+  <p>Las organizaciones certificadas bajo la edición anterior conservan la validez de su certificado durante el período de transición, previsto en aproximadamente tres años desde la publicación de abril de 2026. La fecha límite definitiva aún no está fijada.</p>
+  <p>La razón es de contexto institucional: el foro internacional de acreditación que históricamente fijaba estos plazos dejó de operar el 1 de enero de 2026 y fue reemplazado por la Global Accreditation Cooperation Incorporated, que es hoy la entidad encargada de definir la ventana de transición. En Colombia, el ONAC la comunicará a los organismos certificadores acreditados.</p>
+  <p>Esperar esa fecha es el peor cálculo posible. El análisis de brechas se puede hacer ya, y la mayoría de los ajustes —contexto ampliado, gestión del cambio, control sobre procesos proporcionados externamente, programa de auditoría con objetivos— toman más de un ciclo operativo en producir evidencia. Quien empiece cuando se anuncie la fecha llegará tarde.</p>
+
+  <h2>Metodología e Inteligencia Territorial Mapzy</h2>
+  <div class="cierre-metodo">
+    <p>Metodología e Inteligencia Territorial Mapzy: En Mapzy combinamos análisis de sensores remotos, cartografía geoespacial y normatividad técnica ambiental para garantizar viabilidad y continuidad en cada proyecto territorial en Colombia.</p>
+  </div>
+
+  <div class="cta">
+    <div class="kicker">Cierre de la serie</div>
+    <div class="t">¿Su sistema está listo para la edición 2026?</div>
+    <p>Un diagnóstico de brechas compara su sistema actual contra los requisitos de la nueva edición e identifica qué evidencia falta construir y en qué orden. Para una operación minera con instrumento ambiental vigente, es el punto de partida natural antes de convocar al organismo certificador.</p>
+  </div>
+
+  <p class="pie-parte">
+    Documento elaborado con base en la edición 2026 de la norma ISO 14001 y en la normatividad ambiental y minera vigente en la República de Colombia.<br>
+    Las referencias a la norma se describen por su contenido; su aplicación concreta debe validarse caso a caso contra el texto oficial vigente.
+  </p>
+  <a class="volver" href="#indice">↑ Volver al índice</a>
+</article>
+
+<p class="nota-final">
+  Documento de lectura y revisión. La fuente de verdad para publicación son las páginas<br>
+  <code>src/app/articulos/sga-minero-planificar</code>, <code>sga-minero-hacer</code> y <code>sga-minero-verificar-actuar</code>.
+</p>
+
+</div>
+</body>
+</html>

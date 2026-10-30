@@ -10,6 +10,9 @@ const RUTAS_PROTEGIDAS = [
   '/api/caza',
   // El cotizador envia correos por Resend desde aqui: sin puerta es un relay abierto.
   '/api/cotizacion',
+  // Consola de Control de Obra y Órdenes Mineras Título DJA-152
+  '/herramientas/ordenes-pto',
+  '/api/ordenes-pto',
 ];
 
 const REALM = 'Mapzy Herramientas Internas';
