@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { motion, Variants } from 'framer-motion';
+import BackgroundVideo from '@/components/BackgroundVideo';
 
 interface HeroProps {
   videoUrl?: string;
@@ -11,7 +12,7 @@ interface HeroProps {
 
 export default function Hero({
   videoUrl,
-  fallbackImageUrl = 'https://images.unsplash.com/photo-1486787284432-3749cdce2660?q=80&w=1631&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+  fallbackImageUrl = '/videos/hero-territorio-poster.jpg',
 }: HeroProps) {
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
@@ -38,19 +39,14 @@ export default function Hero({
       {/* Background Media */}
       {videoUrl ? (
         <div className="absolute inset-0 w-full h-full z-0 overflow-hidden">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover"
+          <BackgroundVideo
+            src={videoUrl}
             poster={fallbackImageUrl}
-          >
-            <source src={videoUrl} type="video/mp4" />
-            Tu navegador no soporta videos.
-          </video>
-          {/* Overlay to ensure readability */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#1a2a44]/80 via-[#1a2a44]/60 to-[#1a2a44]/30"></div>
+            priority
+            className="absolute inset-0 w-full h-full object-cover scale-[1.02]"
+          />
+          {/* Overlay to ensure high contrast readability */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1a2a44]/80 via-[#1a2a44]/60 to-[#1a2a44]/85" />
         </div>
       ) : (
         <div
@@ -58,7 +54,7 @@ export default function Hero({
           style={{ backgroundImage: `url('${fallbackImageUrl}')` }}
         >
           {/* Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#1a2a44]/80 via-[#1a2a44]/60 to-[#1a2a44]/30"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-[#1a2a44]/80 via-[#1a2a44]/60 to-[#1a2a44]/30" />
         </div>
       )}
 
@@ -70,26 +66,26 @@ export default function Hero({
         animate="visible"
       >
         <motion.span
-          className="text-yellow-400 font-bold uppercase tracking-widest text-xs mb-4 inline-block bg-yellow-400/10 px-3 py-1 rounded-full border border-yellow-400/20"
+          className="text-yellow-400 font-bold uppercase tracking-widest text-xs mb-4 inline-block bg-[#1a2a44]/60 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-yellow-400/30"
           variants={itemVariants}
         >
           Geociencias · Topografía · Medio Ambiente
         </motion.span>
-        
+
         <motion.h1
-          className="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight select-none"
+          className="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight select-none drop-shadow-sm"
           variants={itemVariants}
         >
           Mapeando Futuros <span className="text-yellow-400">Sostenibles</span>
         </motion.h1>
-        
+
         <motion.p
-          className="text-xl md:text-2xl text-gray-200 mb-10 font-light italic max-w-2xl mx-auto"
+          className="text-xl md:text-2xl text-gray-100 mb-10 font-light italic max-w-2xl mx-auto drop-shadow-sm"
           variants={itemVariants}
         >
           &ldquo;Líderes en soluciones geoespaciales y desarrollo territorial de alta precisión en Colombia.&rdquo;
         </motion.p>
-        
+
         <motion.div
           className="flex flex-col sm:flex-row gap-4 justify-center"
           variants={itemVariants}
@@ -102,7 +98,7 @@ export default function Hero({
           </Link>
           <Link
             href="/#proyectos"
-            className="bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/20 transition-all duration-300 transform hover:scale-105 text-center"
+            className="bg-white/10 backdrop-blur-md text-white border border-white/25 px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/20 transition-all duration-300 transform hover:scale-105 text-center"
           >
             Nuestros Proyectos
           </Link>
@@ -111,9 +107,9 @@ export default function Hero({
 
       {/* Scroll indicator */}
       <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10 hidden sm:flex flex-col items-center gap-2">
-        <span className="text-white/60 text-xs uppercase tracking-widest">Desliza para explorar</span>
+        <span className="text-white/70 text-xs uppercase tracking-widest">Desliza para explorar</span>
         <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center p-1.5">
-          <div className="w-1.5 h-1.5 bg-yellow-400 rounded-full animate-bounce"></div>
+          <div className="w-1.5 h-1.5 bg-yellow-400 rounded-full animate-bounce" />
         </div>
       </div>
     </header>

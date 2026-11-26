@@ -34,7 +34,10 @@ export default async function Home() {
 
   return (
     <>
-      <Hero videoUrl="" />
+      <Hero
+        videoUrl="/videos/hero-territorio.mp4"
+        fallbackImageUrl="/videos/hero-territorio-poster.jpg"
+      />
       <Services />
       <Projects projects={projects} />
       <Team />

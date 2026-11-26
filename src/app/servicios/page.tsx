@@ -1,74 +1,119 @@
 import React from 'react';
-import { Database, Leaf, Zap, Globe, ChevronRight } from 'lucide-react';
+import { Database, Leaf, Zap, Globe, ChevronRight, Radio, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
+import BackgroundVideo from '@/components/BackgroundVideo';
 
 export const metadata = {
   title: 'Servicios | Mapzy - Ingeniería, Topografía y Consultoría Ambiental',
-  description: 'Explora nuestros servicios técnicos especializados en geología, cartografía SIG, licencias ambientales y ordenamiento territorial en Colombia.',
+  description:
+    'Explora nuestros servicios técnicos especializados en geología, cartografía SIG, fotogrametría con dron, licencias ambientales y ordenamiento territorial en Colombia.',
 };
 
+interface ServicioDetallado {
+  id: string;
+  titulo: string;
+  icon: LucideIcon;
+  subtitulo: string;
+  descripcion: string;
+  caracteristicas: string[];
+  videoSrc: string;
+  posterSrc: string;
+  capturaLabel: string;
+}
+
 export default function ServiciosPage() {
-  const serviciosDetallados = [
+  const serviciosDetallados: ServicioDetallado[] = [
     {
+      id: 'geologia-mineria',
       titulo: 'Geología & Minería',
       icon: Database,
-      subtitulo: 'Soluciones y exploración para el desarrollo de recursos.',
-      descripcion: 'Nuestras capacidades en geología cubren desde la cartografía geológica de superficie hasta el modelado tridimensional avanzado de depósitos minerales. Diseñamos planes de minería óptimos y sostenibles que garantizan eficiencia operativa y estricto cumplimiento legal.',
+      subtitulo: 'Soluciones y exploración para el desarrollo responsable de recursos.',
+      descripcion:
+        'Nuestras capacidades en geología cubren desde la cartografía geológica de superficie y captura fotogramétrica con dron hasta el modelado tridimensional avanzado de depósitos minerales. Diseñamos planes de minería óptimos que garantizan eficiencia operativa y estricto cumplimiento ante la ANM.',
       caracteristicas: [
-        'Cartografía y mapeo geológico de campo.',
+        'Cartografía y mapeo geológico de campo con apoyo de drones.',
         'Exploración geofísica e investigación de yacimientos.',
-        'Estudios geotécnicos para obras civiles y mineras.',
-        'Diseño de planes de trabajos y obras (PTO).',
+        'Estudios geotécnicos y estabilidad de taludes para obras civiles y mineras.',
+        'Diseño y actualización de Planes de Trabajos y Obras (PTO).',
       ],
+      videoSrc: '/videos/servicio-geologia.mp4',
+      posterSrc: '/videos/servicio-geologia-poster.jpg',
+      capturaLabel: 'Vuelo aéreo · Afloramientos rocosos y depósitos aluviales',
     },
     {
+      id: 'gestion-ambiental',
       titulo: 'Gestión Ambiental',
       icon: Leaf,
-      subtitulo: 'Sostenibilidad y cumplimiento normativo integral.',
-      descripcion: 'Ayudamos a nuestros clientes a navegar los complejos marcos regulatorios ambientales de Colombia. Formulamos Estudios de Impacto Ambiental (EIA) de alta calidad, gestionamos concesiones de agua y diseñamos planes de manejo ambiental prácticos y efectivos.',
+      subtitulo: 'Sostenibilidad y cumplimiento normativo integral (MGEPEA 2026).',
+      descripcion:
+        'Ayudamos a nuestros clientes a navegar los marcos regulatorios ambientales de Colombia ante la ANLA y las CAR. Formulamos Estudios de Impacto Ambiental (EIA) alineados con la Resolución 0940 de 2026, gestionamos concesiones hídricas y diseñamos Planes de Manejo Ambiental (PMA) verificables.',
       caracteristicas: [
-        'Estudios de Impacto Ambiental (EIA).',
-        'Planes de Manejo Ambiental (PMA).',
-        'Trámites de concesiones de aguas y permisos de vertimientos.',
-        'Auditorías ambientales y planes de cierre.',
+        'Estudios de Impacto Ambiental (EIA) y Diagnósticos Ambientales de Alternativas (DAA).',
+        'Planes de Manejo Ambiental (PMA) con gestión climática e inventario GEI.',
+        'Trámites de concesiones de aguas, ocupación de cauces y vertimientos.',
+        'Auditorías ambientales, compensaciones y planes de cierre.',
       ],
+      videoSrc: '/videos/servicio-ambiental.mp4',
+      posterSrc: '/videos/servicio-ambiental-poster.jpg',
+      capturaLabel: 'Vuelo aéreo · Cuenca hídrica andina y cobertura vegetal',
     },
     {
+      id: 'tecnologia-sig',
       titulo: 'Tecnología SIG',
       icon: Zap,
-      subtitulo: 'Inteligencia espacial para la toma de decisiones.',
-      descripcion: 'Transformamos datos en valor geográfico. Desarrollamos Sistemas de Información Geográfica (SIG) personalizados y gemelos digitales que permiten monitorizar activos, optimizar rutas y modelar escenarios territoriales dinámicos.',
+      subtitulo: 'Inteligencia espacial y fotogrametría para la toma de decisiones.',
+      descripcion:
+        'Transformamos capturas aéreas y datos de campo en valor geográfico bajo estándar CTM12 e IGAC. Desarrollamos Sistemas de Información Geográfica (SIG), ortomosaicos de alta precisión y gemelos digitales que permiten monitorear activos y modelar escenarios territoriales.',
       caracteristicas: [
-        'Desarrollo e integración de bases de datos espaciales.',
-        'Procesamiento de imágenes satelitales y datos LiDAR.',
-        'Creación de gemelos digitales para infraestructuras.',
-        'Capacitación y soporte técnico en software SIG.',
+        'Levantamientos fotogramétricos con dron, ortofotos y modelos digitales de terreno (MDT).',
+        'Desarrollo e integración de bases de datos espaciales (GDB ANLA / IGAC).',
+        'Procesamiento de imágenes satelitales multiespectrales y datos LiDAR.',
+        'Creación de visores web geográficos y gemelos digitales.',
       ],
+      videoSrc: '/videos/servicio-sig.mp4',
+      posterSrc: '/videos/servicio-sig-poster.jpg',
+      capturaLabel: 'Toma cenital (nadir 90°) · Mapeo fotogramétrico de cuenca',
     },
     {
+      id: 'ordenamiento-territorial',
       titulo: 'Ordenamiento Territorial',
       icon: Globe,
-      subtitulo: 'Planificación de espacios sostenibles y resilientes.',
-      descripcion: 'Acompañamos a entes públicos y privados en la formulación y revisión de los Planes de Ordenamiento Territorial (POT). Aportamos análisis técnicos de riesgo, zonificación ecológica y capacidad de soporte del suelo.',
+      subtitulo: 'Planificación de espacios sostenibles, resilientes y conformes a norma.',
+      descripcion:
+        'Acompañamos a entes públicos y privados en la formulación y revisión de Planes de Ordenamiento Territorial (POT, PBOT y EOT). Aportamos análisis técnicos de gestión del riesgo (Ley 1523 de 2012), zonificación ecológica y capacidad de soporte del suelo.',
       caracteristicas: [
-        'Estudios de riesgos y amenazas por fenómenos naturales.',
-        'Zonificación ecológica y ambiental del territorio.',
-        'Estudios de capacidad de soporte del suelo.',
-        'Consultoría para formulación y revisión de POT.',
+        'Estudios básicos y detallados de amenazas, vulnerabilidad y riesgo.',
+        'Zonificación ecológica, ambiental y determinantes POMCA.',
+        'Estudios de clasificación, expansión y capacidad de soporte del suelo.',
+        'Consultoría técnica para formulación y revisión de POT, PBOT y EOT.',
       ],
+      videoSrc: '/videos/servicio-ordenamiento.mp4',
+      posterSrc: '/videos/servicio-ordenamiento-poster.jpg',
+      capturaLabel: 'Vuelo aéreo · Trama urbana y planificación municipal',
     },
   ];
 
   return (
     <div className="bg-white pb-16">
-      {/* Header Section */}
-      <div className="bg-[#1a2a44] text-white py-20 px-4 mb-16 relative overflow-hidden">
-        <div className="absolute inset-0 bg-cover bg-center opacity-10" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1486787284432-3749cdce2660?q=80&w=1631')" }}></div>
+      {/* Header Section with Drone Video Background */}
+      <div className="bg-[#1a2a44] text-white py-24 md:py-28 px-4 mb-16 relative overflow-hidden">
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          <BackgroundVideo
+            src="/videos/servicios-bg.mp4"
+            poster="/videos/servicios-bg-poster.jpg"
+            priority
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1a2a44]/85 via-[#1a2a44]/75 to-[#1a2a44]/90" />
+        </div>
+
         <div className="relative z-10 max-w-7xl mx-auto text-center">
-          <span className="text-yellow-400 font-bold uppercase tracking-widest text-sm mb-3 inline-block">Portafolio Técnico</span>
+          <span className="text-yellow-400 font-bold uppercase tracking-widest text-xs mb-4 inline-block bg-[#1a2a44]/60 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-yellow-400/30">
+            Portafolio Técnico · Captura Aérea y Consultoría
+          </span>
           <h1 className="text-4xl md:text-6xl font-black mb-6">Nuestros Servicios</h1>
-          <p className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto font-light">
-            Ofrecemos soluciones geoespaciales integrales basadas en rigor científico y experiencia operativa en el territorio.
+          <p className="text-lg md:text-xl text-slate-200 max-w-2xl mx-auto font-light">
+            Ofrecemos soluciones geoespaciales integrales basadas en rigor científico, fotogrametría con dron y experiencia operativa en el territorio colombiano.
           </p>
         </div>
       </div>
@@ -78,9 +123,10 @@ export default function ServiciosPage() {
         {serviciosDetallados.map((servicio, idx) => {
           const Icon = servicio.icon;
           return (
-            <div
-              key={idx}
-              className={`flex flex-col lg:flex-row gap-12 items-center ${
+            <section
+              id={servicio.id}
+              key={servicio.id}
+              className={`scroll-mt-28 flex flex-col lg:flex-row gap-12 items-center ${
                 idx % 2 === 1 ? 'lg:flex-row-reverse' : ''
               }`}
             >
@@ -92,7 +138,7 @@ export default function ServiciosPage() {
                 <h2 className="text-3xl font-extrabold text-[#1a2a44] mb-3">{servicio.titulo}</h2>
                 <h3 className="text-lg font-semibold text-yellow-600 mb-4">{servicio.subtitulo}</h3>
                 <p className="text-gray-600 leading-relaxed mb-6">{servicio.descripcion}</p>
-                
+
                 <ul className="space-y-3">
                   {servicio.caracteristicas.map((caract, cIdx) => (
                     <li key={cIdx} className="flex items-start gap-3">
@@ -103,20 +149,39 @@ export default function ServiciosPage() {
                 </ul>
               </div>
 
-              {/* Decorative Panel */}
-              <div className="flex-1 w-full aspect-[4/3] rounded-3xl bg-gray-50 border border-gray-100 flex items-center justify-center p-8 relative overflow-hidden group shadow-md">
-                <div className="absolute inset-0 bg-[#1a2a44]/5 group-hover:bg-[#1a2a44]/10 transition-colors duration-300"></div>
-                <div className="z-10 text-center flex flex-col items-center">
-                  <div className="w-20 h-20 bg-[#1a2a44] text-yellow-400 rounded-full flex items-center justify-center shadow-lg mb-4">
-                    <Icon size={40} />
+              {/* Drone Video Visual Panel */}
+              <div className="flex-1 w-full aspect-[16/10] rounded-3xl bg-[#020617] border border-slate-800 relative overflow-hidden group shadow-xl">
+                <BackgroundVideo
+                  src={servicio.videoSrc}
+                  poster={servicio.posterSrc}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                {/* Subtle gradient for caption readability */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#020617]/85 via-[#1a2a44]/20 to-transparent" />
+
+                {/* Top badge */}
+                <div className="absolute top-4 left-4 z-10 inline-flex items-center gap-2 bg-[#020617]/70 backdrop-blur-md text-yellow-400 text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full border border-yellow-400/25">
+                  <Radio size={12} className="animate-pulse" />
+                  Operación Dron Mapzy
+                </div>
+
+                {/* Bottom info overlay */}
+                <div className="absolute bottom-0 inset-x-0 p-6 z-10 flex items-end justify-between gap-4">
+                  <div>
+                    <span className="text-[11px] uppercase tracking-widest text-yellow-400 font-bold block mb-1">
+                      Área Operativa
+                    </span>
+                    <p className="text-xl font-extrabold text-white leading-tight">
+                      {servicio.titulo}
+                    </p>
+                    <p className="text-xs text-slate-200/90 mt-1">{servicio.capturaLabel}</p>
                   </div>
-                  <span className="text-xs uppercase tracking-widest text-[#1a2a44]/60 font-bold">
-                    Área Operativa
-                  </span>
-                  <p className="text-lg font-bold text-[#1a2a44] mt-1">{servicio.titulo}</p>
+                  <div className="w-12 h-12 bg-[#1a2a44]/90 border border-yellow-400/40 text-yellow-400 rounded-2xl flex items-center justify-center shrink-0 shadow-lg">
+                    <Icon size={24} />
+                  </div>
                 </div>
               </div>
-            </div>
+            </section>
           );
         })}
       </div>
@@ -128,14 +193,22 @@ export default function ServiciosPage() {
             ¿Tienes un proyecto en mente?
           </h2>
           <p className="text-gray-500 max-w-xl mx-auto mb-8">
-            Hablemos sobre cómo nuestras herramientas geoespaciales y de ingeniería pueden impulsar tu proyecto asegurando el cumplimiento ambiental.
+            Hablemos sobre cómo nuestras herramientas geoespaciales, vuelos de dron y consultoría ambiental pueden impulsar tu proyecto asegurando el cumplimiento normativo.
           </p>
-          <Link
-            href="/#contacto"
-            className="inline-flex items-center gap-2 bg-[#1a2a44] text-white px-8 py-4 rounded-xl font-bold hover:bg-yellow-400 hover:text-[#1a2a44] transition-all duration-300 transform hover:scale-105"
-          >
-            Iniciar Consulta SIG <ChevronRight size={18} />
-          </Link>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              href="/#contacto"
+              className="inline-flex items-center justify-center gap-2 bg-[#1a2a44] text-white px-8 py-4 rounded-xl font-bold hover:bg-yellow-400 hover:text-[#1a2a44] transition-all duration-300 transform hover:scale-105"
+            >
+              Iniciar Consulta SIG <ChevronRight size={18} />
+            </Link>
+            <Link
+              href="/articulos/lineamientos-estudios-ambientales-2026"
+              className="inline-flex items-center justify-center gap-2 bg-white text-[#1a2a44] border border-slate-300 px-8 py-4 rounded-xl font-bold hover:border-[#1a2a44] transition-all duration-300"
+            >
+              Leer guía MGEPEA 2026
+            </Link>
+          </div>
         </div>
       </div>
     </div>

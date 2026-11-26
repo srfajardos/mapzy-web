@@ -10,13 +10,13 @@ export const metadata = {
 export default function ArticulosHubPage() {
   const articulos = [
     {
-      slug: 'dilema-vocacional',
-      titulo: 'El conflicto entre la expectativa, el costo y la dispersión vocacional',
-      subtitulo: 'Bitácora de Decisión: El Dilema Vocacional',
-      descripcion: 'Análisis estratégico sobre la educación superior en Colombia, la empleabilidad pasiva y la cosmetología como motor de financiamiento.',
-      categoria: 'Bitácora Editorial',
-      fecha: '2026',
-      readTime: '6 min'
+      slug: 'lineamientos-estudios-ambientales-2026',
+      titulo: 'Nuevos Lineamientos para Estudios Ambientales y Términos de Referencia 2026',
+      subtitulo: 'Resolución 0940 de 2026 (MGEPEA) · Ministerio de Ambiente',
+      descripcion: 'Análisis técnico de la nueva Metodología General para Estudios Ambientales en Colombia: cambio climático e inventario GEI, debida diligencia en derechos humanos, unidades de análisis SIG, TdR sectoriales y régimen de transición.',
+      categoria: 'Normatividad Ambiental',
+      fecha: 'Noviembre 2026',
+      readTime: '7 min'
     },
     {
       slug: 'sgr-andino',
@@ -26,6 +26,15 @@ export default function ArticulosHubPage() {
       categoria: 'Documento Estratégico',
       fecha: '2026',
       readTime: '8 min'
+    },
+    {
+      slug: 'dilema-vocacional',
+      titulo: 'El conflicto entre la expectativa, el costo y la dispersión vocacional',
+      subtitulo: 'Bitácora de Decisión: El Dilema Vocacional',
+      descripcion: 'Análisis estratégico sobre la educación superior en Colombia, la empleabilidad pasiva y la cosmetología como motor de financiamiento.',
+      categoria: 'Bitácora Editorial',
+      fecha: '2026',
+      readTime: '6 min'
     }
   ];
 

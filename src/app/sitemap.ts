@@ -47,6 +47,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/articulos/lineamientos-estudios-ambientales-2026`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    },
+    {
       url: `${baseUrl}/articulos/dilema-vocacional`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
