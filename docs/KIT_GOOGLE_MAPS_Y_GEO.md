@@ -4,16 +4,13 @@ Este kit está listo para copiar y pegar en tu ficha de Google Maps una vez recu
 
 ---
 
-## 1. Cómo recuperar/actualizar tu ficha de Maps (administrada actualmente por `ma…@gmail.com`)
+## 1. Cómo actualizar tu ficha de Maps (administrada por `Mapitasdeltesoro@gmail.com`)
 
-> **Hallazgo confirmado en Google Business Profile:** Tu ficha `Mapzy.co Cartografía y Sostenibilidad.` (`Place ID: ChIJids4TyWbP44RSIH0LzxxFmg`) **NO** está en `@mapzy.co` sino en una cuenta de Gmail que empieza por **`ma…@gmail.com`** (probablemente `mapzy...@gmail.com`).
+> **Hallazgo confirmado en Google Business Profile:** Tu ficha `Mapzy.co Cartografía y Sostenibilidad.` (`Place ID: ChIJids4TyWbP44RSIH0LzxxFmg`) está administrada por **`Mapitasdeltesoro@gmail.com`**.
 
-1. **Si tienes acceso a `ma…@gmail.com`:** inicia sesión con esa cuenta en `https://business.google.com`, edita directamente la ficha con los datos de abajo y agrega a `srfajardos@gmail.com` como **Propietario principal**.
-2. **Si perdiste el acceso a `ma…@gmail.com`:**
-   - Entra a `https://business.google.com/add` con `srfajardos@gmail.com`.
-   - Busca `Mapzy.co Cartografía y Sostenibilidad.` (Cl. 119 #50-50, Bogotá).
-   - Selecciona **"Solicitar acceso"** (elige nivel *Propietario*, relación *Propietario de la empresa* y teléfono `+57 320 259 9940`).
-   - Google envía un aviso a `ma…@gmail.com`; si no responde en **3 días**, te habilita la verificación para transferirte la propiedad.
+1. Inicia sesión con **`Mapitasdeltesoro@gmail.com`** en `https://business.google.com`.
+2. Entra a **Editar perfil** y actualiza el nombre, el sitio web (`https://www.mapzy.com.co`), la descripción, los servicios y las categorías con los textos de las secciones 2 a 6 de esta guía.
+3. En **Configuración del Perfil de Negocio → Personas y acceso**, agrega a **`srfajardos@gmail.com`** como **Propietario** para administrarlo todo desde una sola cuenta.
 
 ### Datos ya creados e integrados en `mapzy-web`
 - **Google Analytics 4 (GA4):** Propiedad `Mapzy Web` · ID de medición **`G-6CL0HNBH8K`** (ya integrado en `src/app/layout.tsx`).
