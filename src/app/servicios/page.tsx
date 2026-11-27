@@ -16,7 +16,7 @@ interface ServicioDetallado {
   subtitulo: string;
   descripcion: string;
   caracteristicas: string[];
-  videoSrc: string;
+  videoSources: string[];
   posterSrc: string;
   badgeLabel: string;
   capturaLabel: string;
@@ -38,7 +38,7 @@ export default function ServiciosPage() {
         'Estudios geotécnicos y estabilidad de taludes para obras civiles y mineras.',
         'Diseño y actualización de Planes de Trabajos y Obras (PTO).',
       ],
-      videoSrc: '/videos/servicio-geologia.mp4',
+      videoSources: ['/videos/servicio-geologia.mp4'],
       posterSrc: '/videos/servicio-geologia-poster.jpg',
       badgeLabel: 'Modelo 3D · Agisoft Metashape',
       capturaLabel: 'Modelo tridimensional de cantera y frentes de explotación',
@@ -57,10 +57,14 @@ export default function ServiciosPage() {
         'Trámites de concesiones de aguas, ocupación de cauces y vertimientos.',
         'Auditorías ambientales, compensaciones y planes de cierre.',
       ],
-      videoSrc: '/videos/servicio-ambiental.mp4',
+      videoSources: [
+        '/videos/servicio-ambiental.mp4',
+        '/videos/drone-valle-aluvial.mp4',
+        '/videos/hero-territorio.mp4',
+      ],
       posterSrc: '/videos/servicio-ambiental-poster.jpg',
       badgeLabel: 'Operación Dron Mapzy',
-      capturaLabel: 'Vuelo aéreo · Cuenca hídrica andina y cobertura vegetal',
+      capturaLabel: 'Sobrevuelos de cuencas hídricas, valles aluviales y cobertura vegetal',
     },
     {
       id: 'tecnologia-sig',
@@ -75,7 +79,7 @@ export default function ServiciosPage() {
         'Procesamiento de imágenes satelitales multiespectrales y nubes de puntos.',
         'Creación de visores web geográficos y gemelos digitales.',
       ],
-      videoSrc: '/videos/servicio-sig.mp4',
+      videoSources: ['/videos/servicio-sig.mp4'],
       posterSrc: '/videos/servicio-sig-poster.jpg',
       badgeLabel: 'Modelo 3D · Agisoft Metashape',
       capturaLabel: 'Reconstrucción fotogramétrica 3D, posiciones de vuelo y DEM',
@@ -94,33 +98,43 @@ export default function ServiciosPage() {
         'Estudios de clasificación, expansión y capacidad de soporte del suelo.',
         'Consultoría técnica para formulación y revisión de POT, PBOT y EOT.',
       ],
-      videoSrc: '/videos/servicio-ordenamiento.mp4',
+      videoSources: [
+        '/videos/servicio-ordenamiento.mp4',
+        '/videos/servicios-bg.mp4',
+        '/videos/drone-cenital-rio.mp4',
+      ],
       posterSrc: '/videos/servicio-ordenamiento-poster.jpg',
       badgeLabel: 'Operación Dron Mapzy',
-      capturaLabel: 'Vuelo aéreo · Trama urbana y planificación municipal',
+      capturaLabel: 'Sobrevuelos de trama urbana, corredores viales y mapeo territorial',
     },
   ];
 
   return (
     <div className="bg-white pb-16">
-      {/* Header Section with Drone Video Background */}
+      {/* Header Section with Drone Video Reel & Soft Translucent Overlay */}
       <div className="bg-[#1a2a44] text-white py-24 md:py-28 px-4 mb-16 relative overflow-hidden">
         <div className="absolute inset-0 z-0 overflow-hidden">
           <BackgroundVideo
-            src="/videos/servicios-bg.mp4"
+            sources={[
+              '/videos/servicios-bg.mp4',
+              '/videos/drone-valle-aluvial.mp4',
+              '/videos/drone-cenital-rio.mp4',
+            ]}
             poster="/videos/servicios-bg-poster.jpg"
             priority
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#1a2a44]/85 via-[#1a2a44]/75 to-[#1a2a44]/90" />
+          <div className="absolute inset-0 z-[2] bg-gradient-to-b from-[#1a2a44]/40 via-[#1a2a44]/32 to-[#1a2a44]/48" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto text-center">
-          <span className="text-yellow-400 font-bold uppercase tracking-widest text-xs mb-4 inline-block bg-[#1a2a44]/60 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-yellow-400/30">
+          <span className="text-yellow-300 font-bold uppercase tracking-widest text-xs mb-4 inline-block bg-[#1a2a44]/55 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-yellow-400/35 shadow-sm">
             Portafolio Técnico · Captura Aérea y Modelado 3D
           </span>
-          <h1 className="text-4xl md:text-6xl font-black mb-6">Nuestros Servicios</h1>
-          <p className="text-lg md:text-xl text-slate-200 max-w-2xl mx-auto font-light">
+          <h1 className="text-4xl md:text-6xl font-black mb-6 [text-shadow:0_2px_18px_rgba(2,6,23,0.8)]">
+            Nuestros Servicios
+          </h1>
+          <p className="text-lg md:text-xl text-white max-w-2xl mx-auto font-light [text-shadow:0_2px_14px_rgba(2,6,23,0.82)]">
             Ofrecemos soluciones geoespaciales integrales basadas en rigor científico, fotogrametría con dron y experiencia operativa en el territorio colombiano.
           </p>
         </div>
@@ -165,7 +179,7 @@ export default function ServiciosPage() {
                 }`}
               >
                 <BackgroundVideo
-                  src={servicio.videoSrc}
+                  sources={servicio.videoSources}
                   poster={servicio.posterSrc}
                   className={`absolute inset-0 w-full h-full transition-transform duration-700 group-hover:scale-105 ${
                     isModel ? 'object-contain pb-16 pt-2 bg-white' : 'object-cover'
@@ -174,7 +188,7 @@ export default function ServiciosPage() {
 
                 {/* Overlay contrast */}
                 {!isModel && (
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#020617]/85 via-[#1a2a44]/20 to-transparent" />
+                  <div className="absolute inset-0 z-[2] bg-gradient-to-t from-[#020617]/75 via-[#1a2a44]/10 to-transparent" />
                 )}
 
                 {/* Top badge */}
@@ -192,13 +206,15 @@ export default function ServiciosPage() {
                   }`}
                 >
                   <div>
-                    <span className="text-[11px] uppercase tracking-widest text-yellow-400 font-bold block mb-0.5">
+                    <span className="text-[11px] uppercase tracking-widest text-yellow-400 font-bold block mb-0.5 [text-shadow:0_1px_6px_rgba(2,6,23,0.8)]">
                       Área Operativa
                     </span>
-                    <p className="text-lg md:text-xl font-extrabold text-white leading-tight">
+                    <p className="text-lg md:text-xl font-extrabold text-white leading-tight [text-shadow:0_2px_10px_rgba(2,6,23,0.8)]">
                       {servicio.titulo}
                     </p>
-                    <p className="text-xs text-slate-200/90 mt-0.5">{servicio.capturaLabel}</p>
+                    <p className="text-xs text-slate-100 mt-0.5 [text-shadow:0_1px_6px_rgba(2,6,23,0.8)]">
+                      {servicio.capturaLabel}
+                    </p>
                   </div>
                   <div className="w-11 h-11 bg-[#020617]/70 border border-yellow-400/40 text-yellow-400 rounded-2xl flex items-center justify-center shrink-0 shadow-lg">
                     <Icon size={22} />

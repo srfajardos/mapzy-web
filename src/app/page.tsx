@@ -35,7 +35,11 @@ export default async function Home() {
   return (
     <>
       <Hero
-        videoUrl="/videos/hero-territorio.mp4"
+        videoUrls={[
+          '/videos/hero-territorio.mp4',
+          '/videos/drone-valle-aluvial.mp4',
+          '/videos/servicio-ambiental.mp4',
+        ]}
         fallbackImageUrl="/videos/hero-territorio-poster.jpg"
       />
       <Services />
