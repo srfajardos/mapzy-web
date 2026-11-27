@@ -1,80 +1,84 @@
 import { MetadataRoute } from 'next';
+import { ARTICULOS_EDITORIALES } from '@/data/articulos';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://mapzy.com.co';
+  const baseUrl = 'https://www.mapzy.com.co';
+  const now = new Date();
+
+  const dynamicArticles: MetadataRoute.Sitemap = ARTICULOS_EDITORIALES.map((art) => ({
+    url: `${baseUrl}/articulos/${art.slug}`,
+    lastModified: new Date(art.fechaPublicacion),
+    changeFrequency: 'monthly',
+    priority: 0.85,
+  }));
 
   return [
     {
       url: baseUrl,
-      lastModified: new Date(),
+      lastModified: now,
       changeFrequency: 'weekly',
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/herramientas`,
-      lastModified: new Date(),
+      url: `${baseUrl}/servicios`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/articulos`,
+      lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/herramientas/editor-mapas`,
-      lastModified: new Date(),
+      url: `${baseUrl}/articulos/lineamientos-estudios-ambientales-2026`,
+      lastModified: now,
       changeFrequency: 'monthly',
-      priority: 0.8,
+      priority: 0.85,
+    },
+    ...dynamicArticles,
+    {
+      url: `${baseUrl}/articulos/sgr-andino`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.75,
+    },
+    {
+      url: `${baseUrl}/herramientas`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/herramientas/editor-mapas`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.75,
     },
     {
       url: `${baseUrl}/herramientas/estado-colombiano`,
-      lastModified: new Date(),
+      lastModified: now,
       changeFrequency: 'monthly',
-      priority: 0.8,
+      priority: 0.75,
     },
     {
       url: `${baseUrl}/herramientas/matriz-exclusion`,
-      lastModified: new Date(),
+      lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/herramientas/geo-risk`,
-      lastModified: new Date(),
+      lastModified: now,
       changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/articulos`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/articulos/lineamientos-estudios-ambientales-2026`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/articulos/dilema-vocacional`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/articulos/sgr-andino`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/servicios`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/blog`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.9,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.8,
     },
   ];
 }

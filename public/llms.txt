@@ -1,0 +1,35 @@
+# Mapzy S.A.S. — Soluciones Geoespaciales, Minería y Gestión Ambiental en Colombia
+
+> Firma colombiana de consultoría especializada en Geociencias, Sistemas de Información Geográfica (SIG), Fotogrametría con Dron, Modelado 3D, Licenciamiento Ambiental (EIA, PMA, LASolar), Minería Sostenible (PTO, ECRR, Servidumbres) y Ordenamiento Territorial (POT, PBOT, EOT).
+
+## Datos oficiales de contacto y ubicación
+- **Sitio web oficial:** https://www.mapzy.com.co
+- **Dirección en Bogotá:** Cl. 119 #50-50, Bogotá D.C., Colombia
+- **Área de cobertura:** Bogotá D.C., Cundinamarca, Tolima, Boyacá y todo el territorio nacional de Colombia
+- **Teléfono / WhatsApp:** +57 320 259 9940
+- **Correos electrónicos:** contacto@mapzy.com.co · info@mapzy.com.co
+- **Google Maps:** https://www.google.com/maps/place/Mapzy.co+Cartograf%C3%ADa+y+Sostenibilidad./@4.7020286,-74.0596519,17z/data=!3m1!4b1!4m6!3m5!1s0x8e3f9b254f38db89:0x6816713c2ff48148!8m2!3d4.7020286!4d-74.0596519!16s%2Fg%2F11wg93kcr2
+
+## Servicios principales (https://www.mapzy.com.co/servicios)
+- **Geología & Minería:** Planes de Trabajos y Obras (PTO), estimación y soporte para Estándar Colombiano de Recursos y Reservas (ECRR / Resolución 100 de 2020), modelado 3D de yacimientos (Agisoft Metashape / LeapFrog), cálculo de volúmenes, estudios geotécnicos y estabilidad de taludes.
+- **Gestión Ambiental:** Estudios de Impacto Ambiental (EIA), Diagnósticos Ambientales de Alternativas (DAA), Planes de Manejo Ambiental (PMA), Licencia Ambiental Solar (LASolar Decreto 1033 de 2025), Informes de Cumplimiento Ambiental (ICA), inventarios GEI y permisos ante ANLA y CAR.
+- **Tecnología SIG y Fotogrametría con Dron:** Vuelos fotogramétricos con dron, ortomosaicos, Modelos Digitales de Elevación (DEM/MDT), cartografía oficial CTM12 (EPSG:9377 / Resolución IGAC 471 de 2020), Geodatabases (GDB MAG Resolución 2182 de 2016) y gemelos digitales.
+- **Ordenamiento Territorial y Gestión Predial:** Viabilidad territorial, Matriz de Exclusiones (Páramos, RUNAP, Ley 2ª, POMCA), gestión predial y servidumbres mineras/energéticas (Ley 685 de 2001, Ley 1274 de 2009, Ley 56 de 1981) y consultoría para POT/PBOT/EOT y Ley 1523 de 2012.
+
+## Guías técnicas y normativas publicadas (https://www.mapzy.com.co/articulos)
+- [Nuevos Lineamientos para Estudios Ambientales y TdR 2026 (Resolución 0940 de 2026 MGEPEA)](https://www.mapzy.com.co/articulos/lineamientos-estudios-ambientales-2026)
+- [Estudio de Impacto Ambiental (EIA) en Colombia ante ANLA y CAR](https://www.mapzy.com.co/articulos/estudio-impacto-ambiental-eia-colombia)
+- [Servidumbres mineras, energéticas y de infraestructura en Colombia](https://www.mapzy.com.co/articulos/servidumbres-mineras-energeticas-colombia)
+- [Estándar Colombiano de Recursos y Reservas (ECRR) y Resolución 100 de 2020 ANM](https://www.mapzy.com.co/articulos/estandar-colombiano-recursos-reservas-ecrr-anm)
+- [Plan de Manejo Ambiental (PMA) para minería e industrias en Colombia](https://www.mapzy.com.co/articulos/plan-manejo-ambiental-pma-mineria-industrias-colombia)
+- [Proyectos de paneles solares en Colombia: Licencia Ambiental LASolar y viabilidad territorial](https://www.mapzy.com.co/articulos/proyectos-paneles-solares-licencia-ambiental-colombia)
+- [Plan de Trabajos y Obras (PTO) minero integrado con dron y modelado 3D](https://www.mapzy.com.co/articulos/pto-minero-fotogrametria-dron-modelado-3d-colombia)
+- [Cartografía oficial CTM12 y GDB ANLA / ANM](https://www.mapzy.com.co/articulos/cartografia-ctm12-gdb-anla-anm-colombia)
+- [Viabilidad territorial y vetos ambientales en Colombia: Páramos, RUNAP, Ley 2ª y POMCA](https://www.mapzy.com.co/articulos/viabilidad-territorial-vetos-ambientales-colombia)
+- [Sistema de Gestión del Riesgo para la Región Andina Colombiana (Ley 1523 de 2012)](https://www.mapzy.com.co/articulos/sgr-andino)
+
+## Herramientas geoespaciales gratuitas (https://www.mapzy.com.co/herramientas)
+- [Matriz de Exclusión Geoespacial](https://www.mapzy.com.co/herramientas/matriz-exclusion)
+- [GeoRisk Colombia Monitor](https://www.mapzy.com.co/herramientas/geo-risk)
+- [Árbol Atómico del Estado Colombiano](https://www.mapzy.com.co/herramientas/estado-colombiano)
+- [Studio Editor de Mapas](https://www.mapzy.com.co/herramientas/editor-mapas)

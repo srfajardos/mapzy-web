@@ -2,10 +2,14 @@ import { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-    },
-    sitemap: 'https://mapzy.com.co/sitemap.xml',
+    rules: [
+      {
+        userAgent: '*',
+        allow: '/',
+        disallow: ['/studio', '/articulos/dilema-vocacional'],
+      },
+    ],
+    sitemap: 'https://www.mapzy.com.co/sitemap.xml',
+    host: 'https://www.mapzy.com.co',
   };
 }

@@ -19,6 +19,9 @@ export const metadata: Metadata = {
   title: 'Nuevos Lineamientos para Estudios Ambientales y Términos de Referencia 2026',
   description:
     'Análisis técnico de la Resolución 0940 de 2026 (MGEPEA) del Ministerio de Ambiente de Colombia: cambio climático, derechos humanos, rigor cartográfico SIG, TdR sectoriales y régimen de transición.',
+  alternates: {
+    canonical: 'https://www.mapzy.com.co/articulos/lineamientos-estudios-ambientales-2026',
+  },
   openGraph: {
     title: 'Nuevos Lineamientos para Estudios Ambientales y Términos de Referencia 2026 | Mapzy',
     description:

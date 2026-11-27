@@ -5,6 +5,10 @@ import { ArrowLeft } from 'lucide-react';
 export const metadata = {
   title: 'Bitácora de Decisión: El Dilema Vocacional | Mapzy',
   description: 'El conflicto entre la expectativa, el costo y la dispersión vocacional. Análisis estratégico de alternativas.',
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function DilemaVocacionalPage() {
