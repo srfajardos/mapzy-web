@@ -1,12 +1,12 @@
 import React from 'react';
-import { Database, Leaf, Zap, Globe, ChevronRight, Radio, type LucideIcon } from 'lucide-react';
+import { Database, Leaf, Zap, Globe, ChevronRight, Radio, Box, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import BackgroundVideo from '@/components/BackgroundVideo';
 
 export const metadata = {
   title: 'Servicios | Mapzy - Ingeniería, Topografía y Consultoría Ambiental',
   description:
-    'Explora nuestros servicios técnicos especializados en geología, cartografía SIG, fotogrametría con dron, licencias ambientales y ordenamiento territorial en Colombia.',
+    'Explora nuestros servicios técnicos especializados en geología, cartografía SIG, fotogrametría con dron, modelado 3D, licencias ambientales y ordenamiento territorial en Colombia.',
 };
 
 interface ServicioDetallado {
@@ -18,7 +18,9 @@ interface ServicioDetallado {
   caracteristicas: string[];
   videoSrc: string;
   posterSrc: string;
+  badgeLabel: string;
   capturaLabel: string;
+  isModel3D?: boolean;
 }
 
 export default function ServiciosPage() {
@@ -32,13 +34,15 @@ export default function ServiciosPage() {
         'Nuestras capacidades en geología cubren desde la cartografía geológica de superficie y captura fotogramétrica con dron hasta el modelado tridimensional avanzado de depósitos minerales. Diseñamos planes de minería óptimos que garantizan eficiencia operativa y estricto cumplimiento ante la ANM.',
       caracteristicas: [
         'Cartografía y mapeo geológico de campo con apoyo de drones.',
-        'Exploración geofísica e investigación de yacimientos.',
+        'Modelado tridimensional de yacimientos, frentes de explotación y cálculo de volúmenes.',
         'Estudios geotécnicos y estabilidad de taludes para obras civiles y mineras.',
         'Diseño y actualización de Planes de Trabajos y Obras (PTO).',
       ],
       videoSrc: '/videos/servicio-geologia.mp4',
       posterSrc: '/videos/servicio-geologia-poster.jpg',
-      capturaLabel: 'Vuelo aéreo · Afloramientos rocosos y depósitos aluviales',
+      badgeLabel: 'Modelo 3D · Agisoft Metashape',
+      capturaLabel: 'Modelo tridimensional de cantera y frentes de explotación',
+      isModel3D: true,
     },
     {
       id: 'gestion-ambiental',
@@ -55,6 +59,7 @@ export default function ServiciosPage() {
       ],
       videoSrc: '/videos/servicio-ambiental.mp4',
       posterSrc: '/videos/servicio-ambiental-poster.jpg',
+      badgeLabel: 'Operación Dron Mapzy',
       capturaLabel: 'Vuelo aéreo · Cuenca hídrica andina y cobertura vegetal',
     },
     {
@@ -63,16 +68,18 @@ export default function ServiciosPage() {
       icon: Zap,
       subtitulo: 'Inteligencia espacial y fotogrametría para la toma de decisiones.',
       descripcion:
-        'Transformamos capturas aéreas y datos de campo en valor geográfico bajo estándar CTM12 e IGAC. Desarrollamos Sistemas de Información Geográfica (SIG), ortomosaicos de alta precisión y gemelos digitales que permiten monitorear activos y modelar escenarios territoriales.',
+        'Transformamos capturas aéreas y datos de campo en valor geográfico bajo estándar CTM12 e IGAC. Desarrollamos Sistemas de Información Geográfica (SIG), modelos digitales de elevación (DEM), ortomosaicos de alta precisión y gemelos digitales que permiten monitorear activos y modelar escenarios territoriales.',
       caracteristicas: [
-        'Levantamientos fotogramétricos con dron, ortofotos y modelos digitales de terreno (MDT).',
+        'Levantamientos fotogramétricos con dron, ortofotos y modelos digitales de elevación (DEM).',
         'Desarrollo e integración de bases de datos espaciales (GDB ANLA / IGAC).',
-        'Procesamiento de imágenes satelitales multiespectrales y datos LiDAR.',
+        'Procesamiento de imágenes satelitales multiespectrales y nubes de puntos.',
         'Creación de visores web geográficos y gemelos digitales.',
       ],
       videoSrc: '/videos/servicio-sig.mp4',
       posterSrc: '/videos/servicio-sig-poster.jpg',
-      capturaLabel: 'Toma cenital (nadir 90°) · Mapeo fotogramétrico de cuenca',
+      badgeLabel: 'Modelo 3D · Agisoft Metashape',
+      capturaLabel: 'Reconstrucción fotogramétrica 3D, posiciones de vuelo y DEM',
+      isModel3D: true,
     },
     {
       id: 'ordenamiento-territorial',
@@ -89,6 +96,7 @@ export default function ServiciosPage() {
       ],
       videoSrc: '/videos/servicio-ordenamiento.mp4',
       posterSrc: '/videos/servicio-ordenamiento-poster.jpg',
+      badgeLabel: 'Operación Dron Mapzy',
       capturaLabel: 'Vuelo aéreo · Trama urbana y planificación municipal',
     },
   ];
@@ -109,7 +117,7 @@ export default function ServiciosPage() {
 
         <div className="relative z-10 max-w-7xl mx-auto text-center">
           <span className="text-yellow-400 font-bold uppercase tracking-widest text-xs mb-4 inline-block bg-[#1a2a44]/60 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-yellow-400/30">
-            Portafolio Técnico · Captura Aérea y Consultoría
+            Portafolio Técnico · Captura Aérea y Modelado 3D
           </span>
           <h1 className="text-4xl md:text-6xl font-black mb-6">Nuestros Servicios</h1>
           <p className="text-lg md:text-xl text-slate-200 max-w-2xl mx-auto font-light">
@@ -122,6 +130,7 @@ export default function ServiciosPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
         {serviciosDetallados.map((servicio, idx) => {
           const Icon = servicio.icon;
+          const isModel = Boolean(servicio.isModel3D);
           return (
             <section
               id={servicio.id}
@@ -149,35 +158,50 @@ export default function ServiciosPage() {
                 </ul>
               </div>
 
-              {/* Drone Video Visual Panel */}
-              <div className="flex-1 w-full aspect-[16/10] rounded-3xl bg-[#020617] border border-slate-800 relative overflow-hidden group shadow-xl">
+              {/* Visual Video Showcase Panel */}
+              <div
+                className={`flex-1 w-full aspect-[16/10] rounded-3xl relative overflow-hidden group shadow-xl border ${
+                  isModel ? 'bg-white border-slate-200' : 'bg-[#020617] border-slate-800'
+                }`}
+              >
                 <BackgroundVideo
                   src={servicio.videoSrc}
                   poster={servicio.posterSrc}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className={`absolute inset-0 w-full h-full transition-transform duration-700 group-hover:scale-105 ${
+                    isModel ? 'object-contain pb-16 pt-2 bg-white' : 'object-cover'
+                  }`}
                 />
-                {/* Subtle gradient for caption readability */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#020617]/85 via-[#1a2a44]/20 to-transparent" />
+
+                {/* Overlay contrast */}
+                {!isModel && (
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#020617]/85 via-[#1a2a44]/20 to-transparent" />
+                )}
 
                 {/* Top badge */}
-                <div className="absolute top-4 left-4 z-10 inline-flex items-center gap-2 bg-[#020617]/70 backdrop-blur-md text-yellow-400 text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full border border-yellow-400/25">
-                  <Radio size={12} className="animate-pulse" />
-                  Operación Dron Mapzy
+                <div className="absolute top-4 left-4 z-10 inline-flex items-center gap-2 bg-[#1a2a44]/90 backdrop-blur-md text-yellow-400 text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full border border-yellow-400/30 shadow-sm">
+                  {isModel ? <Box size={12} /> : <Radio size={12} className="animate-pulse" />}
+                  {servicio.badgeLabel}
                 </div>
 
                 {/* Bottom info overlay */}
-                <div className="absolute bottom-0 inset-x-0 p-6 z-10 flex items-end justify-between gap-4">
+                <div
+                  className={`absolute bottom-0 inset-x-0 px-6 py-4 z-10 flex items-end justify-between gap-4 ${
+                    isModel
+                      ? 'bg-[#1a2a44]/95 backdrop-blur-md border-t border-white/10'
+                      : 'pb-6'
+                  }`}
+                >
                   <div>
-                    <span className="text-[11px] uppercase tracking-widest text-yellow-400 font-bold block mb-1">
+                    <span className="text-[11px] uppercase tracking-widest text-yellow-400 font-bold block mb-0.5">
                       Área Operativa
                     </span>
-                    <p className="text-xl font-extrabold text-white leading-tight">
+                    <p className="text-lg md:text-xl font-extrabold text-white leading-tight">
                       {servicio.titulo}
                     </p>
-                    <p className="text-xs text-slate-200/90 mt-1">{servicio.capturaLabel}</p>
+                    <p className="text-xs text-slate-200/90 mt-0.5">{servicio.capturaLabel}</p>
                   </div>
-                  <div className="w-12 h-12 bg-[#1a2a44]/90 border border-yellow-400/40 text-yellow-400 rounded-2xl flex items-center justify-center shrink-0 shadow-lg">
-                    <Icon size={24} />
+                  <div className="w-11 h-11 bg-[#020617]/70 border border-yellow-400/40 text-yellow-400 rounded-2xl flex items-center justify-center shrink-0 shadow-lg">
+                    <Icon size={22} />
                   </div>
                 </div>
               </div>
@@ -193,22 +217,14 @@ export default function ServiciosPage() {
             ¿Tienes un proyecto en mente?
           </h2>
           <p className="text-gray-500 max-w-xl mx-auto mb-8">
-            Hablemos sobre cómo nuestras herramientas geoespaciales, vuelos de dron y consultoría ambiental pueden impulsar tu proyecto asegurando el cumplimiento normativo.
+            Hablemos sobre cómo nuestras herramientas geoespaciales, vuelos de dron, modelado 3D y consultoría ambiental pueden impulsar tu proyecto asegurando el cumplimiento normativo.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/#contacto"
-              className="inline-flex items-center justify-center gap-2 bg-[#1a2a44] text-white px-8 py-4 rounded-xl font-bold hover:bg-yellow-400 hover:text-[#1a2a44] transition-all duration-300 transform hover:scale-105"
-            >
-              Iniciar Consulta SIG <ChevronRight size={18} />
-            </Link>
-            <Link
-              href="/articulos/lineamientos-estudios-ambientales-2026"
-              className="inline-flex items-center justify-center gap-2 bg-white text-[#1a2a44] border border-slate-300 px-8 py-4 rounded-xl font-bold hover:border-[#1a2a44] transition-all duration-300"
-            >
-              Leer guía MGEPEA 2026
-            </Link>
-          </div>
+          <Link
+            href="/#contacto"
+            className="inline-flex items-center justify-center gap-2 bg-[#1a2a44] text-white px-8 py-4 rounded-xl font-bold hover:bg-yellow-400 hover:text-[#1a2a44] transition-all duration-300 transform hover:scale-105"
+          >
+            Iniciar Consulta SIG <ChevronRight size={18} />
+          </Link>
         </div>
       </div>
     </div>
