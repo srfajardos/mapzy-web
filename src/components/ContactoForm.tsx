@@ -331,9 +331,10 @@ export default function ContactoForm() {
             <div className="relative z-10">
               <div className="flex gap-4 mt-12">
                 <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/srfajardos"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="LinkedIn de Sergio Fajardo — Mapzy"
                   className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-yellow-400 hover:text-[#1a2a44] transition-all hover:scale-115"
                 >
                   <Linkedin size={18} />

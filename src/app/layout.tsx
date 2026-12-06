@@ -96,6 +96,7 @@ const organizationJsonLd = {
   telephone: '+57 320 259 9940',
   email: 'contacto@mapzy.com.co',
   hasMap: GOOGLE_MAPS_URL,
+  sameAs: ['https://www.linkedin.com/in/srfajardos', GOOGLE_MAPS_URL],
   priceRange: '$$',
   address: {
     '@type': 'PostalAddress',
