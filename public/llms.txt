@@ -28,6 +28,9 @@
 - [Viabilidad territorial y vetos ambientales en Colombia: Páramos, RUNAP, Ley 2ª y POMCA](https://www.mapzy.com.co/articulos/viabilidad-territorial-vetos-ambientales-colombia)
 - [Sistema de Gestión del Riesgo para la Región Andina Colombiana (Ley 1523 de 2012)](https://www.mapzy.com.co/articulos/sgr-andino)
 
+## Radar sectorial diario (https://www.mapzy.com.co/noticias)
+- Monitoreo automatizado de noticias de Minería (ANM), Licenciamiento Ambiental (ANLA y MinAmbiente), Energía Solar (UPME) en Colombia y panorama mundial de minerales críticos.
+
 ## Herramientas geoespaciales gratuitas (https://www.mapzy.com.co/herramientas)
 - [Matriz de Exclusión Geoespacial](https://www.mapzy.com.co/herramientas/matriz-exclusion)
 - [GeoRisk Colombia Monitor](https://www.mapzy.com.co/herramientas/geo-risk)

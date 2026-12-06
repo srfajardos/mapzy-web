@@ -11,6 +11,7 @@ export default function Navbar() {
     { name: 'Inicio', href: '/' },
     { name: 'Herramientas', href: '/herramientas' },
     { name: 'Artículos', href: '/articulos' },
+    { name: 'Noticias', href: '/noticias' },
     { name: 'Servicios', href: '/servicios' },
     { name: 'Blog', href: '/blog' },
   ];

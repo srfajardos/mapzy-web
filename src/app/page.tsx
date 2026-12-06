@@ -2,10 +2,12 @@ import React from 'react';
 import Hero from '@/components/Hero';
 import Services from '@/components/Services';
 import Projects, { Project } from '@/components/Projects';
+import RadarNoticias from '@/components/RadarNoticias';
 import Team from '@/components/Team';
 import ContactoForm from '@/components/ContactoForm';
 import { client } from '@/sanity/lib/client';
 import { urlFor } from '@/sanity/lib/image';
+import { getNoticiasPublicas } from '@/lib/noticias/repository';
 
 export const revalidate = 60; // Revalidar la página cada 60 segundos (ISR)
 
@@ -25,12 +27,16 @@ export default async function Home() {
         nombre: p.title,
         categoria: p.sector,
         descripcion: p.description,
-        imagen: p.mainImage ? urlFor(p.mainImage).url() : 'https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=500',
+        imagen: p.mainImage
+          ? urlFor(p.mainImage).url()
+          : 'https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=500',
       }));
     }
   } catch {
     console.warn('Error al conectar con Sanity.io para Proyectos. Retornando lista vacía.');
   }
+
+  const { noticias } = await getNoticiasPublicas({ limit: 6 });
 
   return (
     <>
@@ -44,6 +50,7 @@ export default async function Home() {
       />
       <Services />
       <Projects projects={projects} />
+      <RadarNoticias noticias={noticias} />
       <Team />
       <ContactoForm />
     </>
