@@ -84,6 +84,24 @@ export async function getNoticiasPendientesCorreo(limit = 20): Promise<NoticiaSe
   return data as NoticiaSector[];
 }
 
+export interface SuscriptorRadar {
+  email: string;
+  token_baja: string;
+}
+
+export async function getSuscriptoresActivos(): Promise<SuscriptorRadar[]> {
+  const admin = getSupabaseAdminClient();
+  if (!admin) return [];
+
+  const { data, error } = await admin
+    .from('suscriptores_radar')
+    .select('email, token_baja')
+    .eq('activo', true);
+
+  if (error || !data) return [];
+  return data as SuscriptorRadar[];
+}
+
 export async function marcarNoticiasNotificadas(ids: string[]): Promise<void> {
   if (ids.length === 0) return;
   const admin = getSupabaseAdminClient();

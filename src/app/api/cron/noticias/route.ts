@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { fetchNoticiasFromRss } from '@/lib/noticias/feeds';
 import {
   getNoticiasPendientesCorreo,
+  getSuscriptoresActivos,
   marcarNoticiasNotificadas,
   upsertNoticiasEnSupabase,
 } from '@/lib/noticias/repository';
@@ -46,16 +47,22 @@ export async function GET(req: NextRequest) {
     const upsertResult = await upsertNoticiasEnSupabase(fetched);
 
     // 3. Envío semanal automático los lunes a las 7:00 AM Colombia (o manual con ?sendEmail=1)
-    let emailResult: { sent: boolean; id?: string; error?: string } = { sent: false };
+    let emailResult: { sent: boolean; recipientsCount: number; error?: string } = {
+      sent: false,
+      recipientsCount: 0,
+    };
     let emailItemsCount = 0;
 
     if (forceEmail || isMondayInBogota()) {
-      const pendientes = await getNoticiasPendientesCorreo(18);
+      const [pendientes, suscriptores] = await Promise.all([
+        getNoticiasPendientesCorreo(18),
+        getSuscriptoresActivos(),
+      ]);
       const candidatos = pendientes.length > 0 ? pendientes : fetched.slice(0, 15);
       emailItemsCount = candidatos.length;
 
       if (candidatos.length > 0) {
-        emailResult = await enviarBoletinSemanal(candidatos);
+        emailResult = await enviarBoletinSemanal(candidatos, suscriptores);
         if (emailResult.sent) {
           const ids = pendientes
             .map((n) => n.id)
@@ -75,6 +82,7 @@ export async function GET(req: NextRequest) {
       isMondayBogota: isMondayInBogota(),
       emailRequested: forceEmail || isMondayInBogota(),
       emailSent: emailResult.sent,
+      emailRecipientsCount: emailResult.recipientsCount,
       emailItemsCount,
       emailError: emailResult.error,
     });

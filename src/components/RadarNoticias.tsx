@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ExternalLink, ChevronRight, Globe2, MapPin, Newspaper } from 'lucide-react';
 import type { CategoriaNoticia, NoticiaSector } from '@/lib/noticias/feeds';
+import SuscripcionRadar from '@/components/SuscripcionRadar';
 
 interface RadarNoticiasProps {
   noticias: NoticiaSector[];
@@ -97,6 +98,10 @@ export default function RadarNoticias({ noticias }: RadarNoticiasProps) {
               </a>
             </article>
           ))}
+        </div>
+
+        <div className="mt-10">
+          <SuscripcionRadar compact />
         </div>
       </div>
     </section>

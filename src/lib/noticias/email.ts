@@ -1,5 +1,6 @@
 import { Resend } from 'resend';
 import type { CategoriaNoticia, NoticiaSector } from '@/lib/noticias/feeds';
+import type { SuscriptorRadar } from '@/lib/noticias/repository';
 
 const ORDEN_CATEGORIAS: { key: CategoriaNoticia; label: string; color: string }[] = [
   { key: 'Minería', label: 'Minería y ANM (Colombia)', color: '#d97706' },
@@ -29,7 +30,10 @@ function formatDateEs(iso: string): string {
   }
 }
 
-export function buildRadarEmailHtml(noticias: NoticiaSector[]): string {
+export function buildRadarEmailHtml(
+  noticias: NoticiaSector[],
+  unsubscribeToken?: string
+): string {
   const fechaHoy = new Date().toLocaleDateString('es-CO', {
     weekday: 'long',
     day: 'numeric',
@@ -68,6 +72,12 @@ export function buildRadarEmailHtml(noticias: NoticiaSector[]): string {
       </div>`;
   }).join('');
 
+  const unsubHtml = unsubscribeToken
+    ? `<p style="color: #94a3b8; font-size: 11px; margin-top: 8px;">¿No deseas recibir más este resumen? <a href="https://www.mapzy.com.co/api/noticias/baja?token=${encodeURIComponent(
+        unsubscribeToken
+      )}" style="color: #64748b;">Cancelar suscripción</a>.</p>`
+    : '';
+
   return `
     <div style="font-family: Arial, Helvetica, sans-serif; max-width: 640px; margin: 0 auto; background-color: #f8fafc; padding: 24px; border-radius: 16px; border: 1px solid #e2e8f0;">
       <div style="background-color: #1a2a44; padding: 24px; border-radius: 12px; text-align: center; margin-bottom: 24px;">
@@ -91,25 +101,26 @@ export function buildRadarEmailHtml(noticias: NoticiaSector[]): string {
         <p style="color: #94a3b8; font-size: 11px; margin-top: 16px;">
           Enviado automáticamente por el pipeline de noticias de Mapzy (Colombia + Panorama Mundial).
         </p>
+        ${unsubHtml}
       </div>
     </div>`;
 }
 
 export async function enviarBoletinSemanal(
-  noticias: NoticiaSector[]
-): Promise<{ sent: boolean; id?: string; error?: string }> {
+  noticias: NoticiaSector[],
+  suscriptores: SuscriptorRadar[] = []
+): Promise<{ sent: boolean; recipientsCount: number; error?: string }> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
-    return { sent: false, error: 'RESEND_API_KEY no configurada' };
+    return { sent: false, recipientsCount: 0, error: 'RESEND_API_KEY no configurada' };
   }
 
   if (noticias.length === 0) {
-    return { sent: false, error: 'Sin noticias nuevas para enviar' };
+    return { sent: false, recipientsCount: 0, error: 'Sin noticias nuevas para enviar' };
   }
 
-  const recipient = process.env.NEWS_ALERT_EMAIL || 'srfajardos@gmail.com';
+  const ownerEmail = (process.env.NEWS_ALERT_EMAIL || 'srfajardos@gmail.com').toLowerCase();
   const resend = new Resend(apiKey);
-  const html = buildRadarEmailHtml(noticias);
 
   const fechaCorta = new Date().toLocaleDateString('es-CO', {
     day: '2-digit',
@@ -118,16 +129,40 @@ export async function enviarBoletinSemanal(
     timeZone: 'America/Bogota',
   });
 
-  const { data, error } = await resend.emails.send({
-    from: 'Mapzy Radar <contacto@mapzy.com.co>',
-    to: [recipient],
-    subject: `[Mapzy Radar] Resumen semanal Minería, Ambiental y Energía (${fechaCorta})`,
-    html,
-  });
+  const subject = `[Mapzy Radar] Resumen semanal Minería, Ambiental y Energía (${fechaCorta})`;
 
-  if (error) {
-    return { sent: false, error: error.message };
+  // Construir lista deduplicada: propietario + suscriptores activos
+  const recipients: { email: string; token?: string }[] = [{ email: ownerEmail }];
+  const seen = new Set<string>([ownerEmail]);
+
+  for (const sub of suscriptores) {
+    const clean = sub.email.trim().toLowerCase();
+    if (!clean || seen.has(clean)) continue;
+    seen.add(clean);
+    recipients.push({ email: clean, token: sub.token_baja });
   }
 
-  return { sent: true, id: data?.id };
+  let sentCount = 0;
+  let lastError: string | undefined;
+
+  for (const recipient of recipients) {
+    const html = buildRadarEmailHtml(noticias, recipient.token);
+    const { error } = await resend.emails.send({
+      from: 'Mapzy Radar <contacto@mapzy.com.co>',
+      to: [recipient.email],
+      subject,
+      html,
+    });
+    if (error) {
+      lastError = error.message;
+    } else {
+      sentCount += 1;
+    }
+  }
+
+  return {
+    sent: sentCount > 0,
+    recipientsCount: sentCount,
+    error: sentCount === 0 ? lastError : undefined,
+  };
 }

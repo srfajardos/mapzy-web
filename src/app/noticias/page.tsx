@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ChevronRight, Radio } from 'lucide-react';
 import { getNoticiasPublicas } from '@/lib/noticias/repository';
 import NoticiasExplorer from '@/components/NoticiasExplorer';
+import SuscripcionRadar from '@/components/SuscripcionRadar';
 
 export const revalidate = 1800; // Revalidar cada 30 minutos
 
@@ -52,7 +53,9 @@ export default async function NoticiasPage() {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <SuscripcionRadar />
+
         <NoticiasExplorer noticias={noticias} />
 
         {/* CTA */}
