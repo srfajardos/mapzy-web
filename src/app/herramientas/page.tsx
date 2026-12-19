@@ -78,9 +78,9 @@ const BLOQUES: BloqueHerramientas[] = [
       },
       {
         slug: 'editor-mapas',
-        titulo: 'Mapzy Genesis Studio (Editor de Mapas)',
+        titulo: 'Mapzy Genesis Studio (Editor de Pósters)',
         descripcion:
-          'Crea, personaliza y genera pósters geoespaciales interactivos de cualquier municipio de Colombia con estilos visuales curados.',
+          'Diseña pósters cartográficos de cualquier ciudad o municipio de Colombia y el mundo con paletas personalizadas, tipografía editorial y descarga directa en PNG/PDF listo para imprenta.',
         icono: Map,
         tag: 'Estudio Cartográfico',
       },

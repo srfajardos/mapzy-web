@@ -43,6 +43,9 @@ function getContextualMessage(pathname: string): string {
   if (pathname.includes('viabilidad-territorial') || pathname.includes('matriz-exclusion')) {
     return 'Hola Mapzy, quiero evaluar la viabilidad territorial y posibles vetos ambientales de un predio o título.';
   }
+  if (pathname.includes('/herramientas/editor-mapas')) {
+    return 'Hola Mapzy, estoy diseñando un póster en Mapzy Genesis Studio y quiero cotizar impresión o enmarcado.';
+  }
   if (pathname.startsWith('/noticias')) {
     return 'Hola Mapzy, vi su Radar Minero y Ambiental y quiero hacer una consulta técnica.';
   }
