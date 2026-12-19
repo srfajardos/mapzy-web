@@ -13,6 +13,9 @@ function getContextualMessage(pathname: string): string {
   if (pathname.includes('estudio-impacto-ambiental') || pathname.includes('lineamientos-estudios-ambientales')) {
     return 'Hola Mapzy, leí su guía sobre EIA y la Resolución 0940 de 2026 y necesito asesoría ambiental.';
   }
+  if (pathname.includes('/servicios/servidumbres-mineras')) {
+    return 'Hola Mapzy, quiero cotizar el servicio llave en mano de Servidumbres Mineras y Gestión Predial SIG (planos CTM12, ITJ o expediente Ley 1274).';
+  }
   if (pathname.includes('servidumbres')) {
     return 'Hola Mapzy, leí su guía sobre servidumbres en Colombia y quisiera consultar un caso.';
   }

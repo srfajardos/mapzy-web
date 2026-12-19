@@ -1,6 +1,7 @@
 import React from 'react';
 import Hero from '@/components/Hero';
 import Services from '@/components/Services';
+import CasosEstudio from '@/components/CasosEstudio';
 import Projects, { Project } from '@/components/Projects';
 import RadarNoticias from '@/components/RadarNoticias';
 import Team from '@/components/Team';
@@ -49,6 +50,7 @@ export default async function Home() {
         fallbackImageUrl="/videos/hero-territorio-poster.jpg"
       />
       <Services />
+      <CasosEstudio compact />
       <Projects projects={projects} />
       <RadarNoticias noticias={noticias} />
       <Team />

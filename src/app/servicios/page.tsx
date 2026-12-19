@@ -1,12 +1,13 @@
 import React from 'react';
-import { Database, Leaf, Zap, Globe, ChevronRight, Radio, Box, type LucideIcon } from 'lucide-react';
+import { Database, Leaf, Zap, Globe, Scale, ChevronRight, Radio, Box, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import BackgroundVideo from '@/components/BackgroundVideo';
+import CasosEstudio from '@/components/CasosEstudio';
 
 export const metadata = {
-  title: 'Servicios | Mapzy - Ingeniería, Topografía y Consultoría Ambiental',
+  title: 'Servicios | Mapzy - Geología, Servidumbres Mineras, Dron y Consultoría Ambiental',
   description:
-    'Explora nuestros servicios técnicos especializados en geología, cartografía SIG, fotogrametría con dron, modelado 3D, licencias ambientales y ordenamiento territorial en Colombia.',
+    'Explora nuestros servicios técnicos en geología, servidumbres mineras y gestión predial SIG (Ley 1274), cartografía CTM12, fotogrametría con dron, modelado 3D, EIA/PMA y ordenamiento territorial en Colombia.',
 };
 
 interface ServicioDetallado {
@@ -21,6 +22,8 @@ interface ServicioDetallado {
   badgeLabel: string;
   capturaLabel: string;
   isModel3D?: boolean;
+  detalleHref?: string;
+  detalleLabel?: string;
 }
 
 export default function ServiciosPage() {
@@ -107,6 +110,26 @@ export default function ServiciosPage() {
       badgeLabel: 'Operación Dron Mapzy',
       capturaLabel: 'Sobrevuelos de trama urbana, corredores viales y mapeo territorial',
     },
+    {
+      id: 'servidumbres-gestion-predial',
+      titulo: 'Servidumbres Mineras y Gestión Predial SIG',
+      icon: Scale,
+      subtitulo: 'Expediente técnico-jurídico llave en mano (Ley 685 de 2001 y Ley 1274 de 2009).',
+      descripcion:
+        'Convertimos el cuello de botella predial en un dossier blindado para titulares mineros, proyectos solares e infraestructura en Colombia. Integramos cruce catastral IGAC/FMI, dron en CTM12, ficha predial e inventario forestal al 100 %, planos de linderos especiales, ITJ y soporte para negociación directa o avalúo judicial.',
+      caracteristicas: [
+        'Superposición Título Minero / PTO vs. Catastro IGAC y Certificados de Tradición (FMI).',
+        'Dron en MAGNA-SIRGAS Origen Nacional (CTM12), ficha predial de daños e inventario forestal 100 %.',
+        'Planos de Localización General, Linderos Especiales y texto jurídico listo para Escritura Pública / ORIP.',
+        'Informe Técnico-Jurídico (ITJ), insumos para avalúo RAA y dossier de Negociación Directa o Ley 1274.',
+      ],
+      videoSources: ['/videos/hero-territorio.mp4', '/videos/drone-valle-aluvial.mp4'],
+      posterSrc: '/videos/hero-territorio-poster.jpg',
+      badgeLabel: 'Servicio Estratégico · CTM12',
+      capturaLabel: 'Levantamiento de corredores rurales, áreas operativas y linderos prediales',
+      detalleHref: '/servicios/servidumbres-mineras',
+      detalleLabel: 'Ver expediente completo de Servidumbres Mineras',
+    },
   ];
 
   return (
@@ -170,6 +193,18 @@ export default function ServiciosPage() {
                     </li>
                   ))}
                 </ul>
+
+                {servicio.detalleHref && (
+                  <div className="mt-7">
+                    <Link
+                      href={servicio.detalleHref}
+                      className="inline-flex items-center gap-2 bg-[#1a2a44] text-yellow-400 px-5 py-3 rounded-xl font-bold text-sm hover:bg-[#0f172a] transition-colors shadow-md"
+                    >
+                      {servicio.detalleLabel ?? 'Ver detalle técnico'}
+                      <ChevronRight size={16} />
+                    </Link>
+                  </div>
+                )}
               </div>
 
               {/* Visual Video Showcase Panel */}
@@ -226,8 +261,13 @@ export default function ServiciosPage() {
         })}
       </div>
 
+      {/* Casos de Estudio Técnicos Anonimizados + Comparativo Ortomosaico vs. DEM */}
+      <div className="mt-24">
+        <CasosEstudio />
+      </div>
+
       {/* Call To Action */}
-      <div className="max-w-5xl mx-auto px-4 mt-24">
+      <div className="max-w-5xl mx-auto px-4 mt-16">
         <div className="bg-[#f8fafc] border border-gray-100 rounded-[3rem] p-12 lg:p-16 text-center shadow-lg">
           <h2 className="text-3xl font-extrabold text-[#1a2a44] mb-4">
             ¿Tienes un proyecto en mente?

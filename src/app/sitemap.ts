@@ -26,6 +26,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/servicios/servidumbres-mineras`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.92,
+    },
+    {
       url: `${baseUrl}/articulos`,
       lastModified: now,
       changeFrequency: 'weekly',

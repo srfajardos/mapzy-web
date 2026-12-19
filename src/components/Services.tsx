@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Database, Leaf, Zap, Globe, ChevronRight, type LucideIcon } from 'lucide-react';
+import { Database, Leaf, Zap, Globe, Scale, ChevronRight, type LucideIcon } from 'lucide-react';
 import { motion, Variants } from 'framer-motion';
 import BackgroundVideo from '@/components/BackgroundVideo';
 
@@ -11,6 +11,7 @@ interface ServiceItem {
   titulo: string;
   descripcion: string;
   icon: LucideIcon;
+  href?: string;
 }
 
 export default function Services() {
@@ -42,6 +43,14 @@ export default function Services() {
       descripcion:
         'Zonificación territorial de precisión, análisis de uso del suelo y consultoría para planes de ordenamiento territorial (POT, PBOT y EOT).',
       icon: Globe,
+    },
+    {
+      id: 'servidumbres-gestion-predial',
+      titulo: 'Servidumbres & Predial',
+      descripcion:
+        'Expediente llave en mano para servidumbres mineras y energéticas (Ley 1274): dron CTM12, planos de linderos especiales, ITJ e insumos de avalúo RAA.',
+      icon: Scale,
+      href: '/servicios/servidumbres-mineras',
     },
   ];
 
@@ -113,7 +122,7 @@ export default function Services() {
         </motion.div>
 
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -124,15 +133,15 @@ export default function Services() {
             return (
               <motion.div
                 key={service.id}
-                className="p-8 border border-white/25 rounded-3xl hover:border-yellow-400 transition-all duration-300 hover:shadow-2xl hover:shadow-black/35 group text-left flex flex-col justify-between bg-[#0f172a]/58 hover:bg-[#0f172a]/72 backdrop-blur-md"
+                className="p-6 xl:p-7 border border-white/25 rounded-3xl hover:border-yellow-400 transition-all duration-300 hover:shadow-2xl hover:shadow-black/35 group text-left flex flex-col justify-between bg-[#0f172a]/58 hover:bg-[#0f172a]/72 backdrop-blur-md"
                 variants={cardVariants}
                 whileHover={{ y: -8 }}
               >
                 <div>
-                  <div className="text-yellow-400 mb-6 bg-[#1a2a44]/75 border border-yellow-400/35 w-14 h-14 rounded-2xl flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300 shadow-sm">
+                  <div className="text-yellow-400 mb-5 bg-[#1a2a44]/75 border border-yellow-400/35 w-14 h-14 rounded-2xl flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300 shadow-sm">
                     <Icon size={28} />
                   </div>
-                  <h3 className="text-xl font-bold mb-3 text-white group-hover:text-yellow-400 transition-colors [text-shadow:0_1px_8px_rgba(2,6,23,0.7)]">
+                  <h3 className="text-lg xl:text-xl font-bold mb-3 text-white group-hover:text-yellow-400 transition-colors [text-shadow:0_1px_8px_rgba(2,6,23,0.7)]">
                     {service.titulo}
                   </h3>
                   <p className="text-slate-100 leading-relaxed text-sm mb-6 [text-shadow:0_1px_6px_rgba(2,6,23,0.6)]">
@@ -141,7 +150,7 @@ export default function Services() {
                 </div>
 
                 <Link
-                  href={`/servicios#${service.id}`}
+                  href={service.href ?? `/servicios#${service.id}`}
                   className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-yellow-400 hover:text-yellow-300 transition-colors [text-shadow:0_1px_6px_rgba(2,6,23,0.75)]"
                 >
                   Ver alcance técnico
