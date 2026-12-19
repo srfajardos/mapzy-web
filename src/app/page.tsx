@@ -51,7 +51,7 @@ export default async function Home() {
       />
       <Services />
       <CasosEstudio compact />
-      <Projects projects={projects} />
+      {projects.length > 0 && <Projects projects={projects} />}
       <RadarNoticias noticias={noticias} />
       <Team />
       <ContactoForm />

@@ -350,6 +350,19 @@ export default function CotizadorTopografiaPage() {
       return;
     }
 
+    let sendKey = sessionStorage.getItem('mapzy_send_key') ?? '';
+    if (!sendKey) {
+      const ingresada = window.prompt('Ingresa la clave interna de envío de Mapzy:');
+      if (!ingresada?.trim()) {
+        setMensajeEmailStatus({
+          tipo: 'error',
+          texto: 'Envío cancelado: se requiere la clave interna para despachar el correo.',
+        });
+        return;
+      }
+      sendKey = ingresada.trim();
+    }
+
     setEnviandoEmail(true);
     setMensajeEmailStatus(null);
     guardarEnHistorial();
@@ -368,7 +381,10 @@ export default function CotizadorTopografiaPage() {
 
       const response = await fetch('/api/cotizacion/enviar', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-mapzy-send-key': sendKey,
+        },
         body: JSON.stringify({
           numCotizacion,
           cliente: cliente || '[Nombre del Cliente]',
@@ -389,7 +405,17 @@ export default function CotizadorTopografiaPage() {
 
       const resData = await response.json();
 
+      if (response.status === 401) {
+        sessionStorage.removeItem('mapzy_send_key');
+        setMensajeEmailStatus({
+          tipo: 'error',
+          texto: 'Clave interna de envío no válida. Intenta nuevamente con la clave correcta.',
+        });
+        return;
+      }
+
       if (response.ok && resData.success) {
+        sessionStorage.setItem('mapzy_send_key', sendKey);
         const destStr = (resData.recipients || []).join(', ');
         setMensajeEmailStatus({
           tipo: 'exito',

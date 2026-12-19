@@ -46,6 +46,8 @@ export default function ServiciosPage() {
       badgeLabel: 'Modelo 3D · Agisoft Metashape',
       capturaLabel: 'Modelo tridimensional de cantera y frentes de explotación',
       isModel3D: true,
+      detalleHref: '/servicios/geologia-mineria',
+      detalleLabel: 'Ver alcance y entregables completos',
     },
     {
       id: 'gestion-ambiental',
@@ -68,6 +70,8 @@ export default function ServiciosPage() {
       posterSrc: '/videos/servicio-ambiental-poster.jpg',
       badgeLabel: 'Operación Dron Mapzy',
       capturaLabel: 'Sobrevuelos de cuencas hídricas, valles aluviales y cobertura vegetal',
+      detalleHref: '/servicios/gestion-ambiental',
+      detalleLabel: 'Ver alcance y entregables completos',
     },
     {
       id: 'tecnologia-sig',
@@ -87,6 +91,8 @@ export default function ServiciosPage() {
       badgeLabel: 'Modelo 3D · Agisoft Metashape',
       capturaLabel: 'Reconstrucción fotogramétrica 3D, posiciones de vuelo y DEM',
       isModel3D: true,
+      detalleHref: '/servicios/tecnologia-sig-fotogrametria',
+      detalleLabel: 'Ver alcance y comparativo Ortomosaico vs. DEM',
     },
     {
       id: 'ordenamiento-territorial',
@@ -109,6 +115,8 @@ export default function ServiciosPage() {
       posterSrc: '/videos/servicio-ordenamiento-poster.jpg',
       badgeLabel: 'Operación Dron Mapzy',
       capturaLabel: 'Sobrevuelos de trama urbana, corredores viales y mapeo territorial',
+      detalleHref: '/servicios/ordenamiento-territorial',
+      detalleLabel: 'Ver alcance y entregables completos',
     },
     {
       id: 'servidumbres-gestion-predial',

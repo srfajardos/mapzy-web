@@ -1,9 +1,20 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
-
-const resend = new Resend(process.env.RESEND_API_KEY || 're_dummy_key');
+import { validarClaveEnvio } from '@/lib/auth/sendKey';
 
 export async function POST(req: Request) {
+  const bloqueo = validarClaveEnvio(req);
+  if (bloqueo) return bloqueo;
+
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    return NextResponse.json(
+      { error: 'Servicio de correo no configurado en el servidor.' },
+      { status: 503 }
+    );
+  }
+  const resend = new Resend(apiKey);
+
   try {
     const body = await req.json();
     const {

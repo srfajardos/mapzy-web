@@ -14,7 +14,7 @@ export default function GeoRiskToolPage() {
           Inteligencia de Riesgo Territorial
         </span>
         <h1 className="text-3xl md:text-4xl font-black text-[#1a2a44] mt-3">
-          GeoRisk Colombia MVP Monitor
+          GeoRisk Colombia — Monitor de Riesgo Territorial
         </h1>
         <p className="text-slate-500 text-sm mt-1">
           Visualización y monitoreo de eventos sismológicos recientes y tramos viales de alta vulnerabilidad en el territorio colombiano.

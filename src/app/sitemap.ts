@@ -26,10 +26,40 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/servicios/geologia-mineria`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.92,
+    },
+    {
+      url: `${baseUrl}/servicios/gestion-ambiental`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.92,
+    },
+    {
+      url: `${baseUrl}/servicios/tecnologia-sig-fotogrametria`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.92,
+    },
+    {
+      url: `${baseUrl}/servicios/ordenamiento-territorial`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.92,
+    },
+    {
       url: `${baseUrl}/servicios/servidumbres-mineras`,
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.92,
+    },
+    {
+      url: `${baseUrl}/contacto`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/articulos`,

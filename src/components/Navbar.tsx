@@ -9,11 +9,10 @@ export default function Navbar() {
 
   const navigationItems = [
     { name: 'Inicio', href: '/' },
-    { name: 'Herramientas', href: '/herramientas' },
-    { name: 'Artículos', href: '/articulos' },
-    { name: 'Noticias', href: '/noticias' },
     { name: 'Servicios', href: '/servicios' },
-    { name: 'Blog', href: '/blog' },
+    { name: 'Herramientas', href: '/herramientas' },
+    { name: 'Guías', href: '/articulos' },
+    { name: 'Noticias', href: '/noticias' },
   ];
 
   return (
@@ -45,7 +44,7 @@ export default function Navbar() {
               </Link>
             ))}
             <Link
-              href="/#contacto"
+              href="/contacto"
               className="bg-yellow-400 text-[#1a2a44] px-4 py-2 rounded-full font-bold hover:bg-yellow-300 transition-all duration-300 text-xs uppercase tracking-wider shadow-md hover:shadow-yellow-400/20"
             >
               Consulta SIG
@@ -79,7 +78,7 @@ export default function Navbar() {
             </Link>
           ))}
           <Link
-            href="/#contacto"
+            href="/contacto"
             onClick={() => setIsMenuOpen(false)}
             className="bg-yellow-400 text-[#1a2a44] px-5 py-3 rounded-xl font-bold text-center block text-sm"
           >

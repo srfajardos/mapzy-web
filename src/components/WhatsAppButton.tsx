@@ -16,6 +16,18 @@ function getContextualMessage(pathname: string): string {
   if (pathname.includes('/servicios/servidumbres-mineras')) {
     return 'Hola Mapzy, quiero cotizar el servicio llave en mano de Servidumbres Mineras y Gestión Predial SIG (planos CTM12, ITJ o expediente Ley 1274).';
   }
+  if (pathname.includes('/servicios/geologia-mineria')) {
+    return 'Hola Mapzy, necesito asesoría en Geología & Minería (PTO, soporte ECRR, modelado 3D o cálculo volumétrico con dron).';
+  }
+  if (pathname.includes('/servicios/gestion-ambiental')) {
+    return 'Hola Mapzy, necesito asesoría en Gestión Ambiental (EIA Res. 0940/2026, PMA, ICA o Licencia Ambiental Solar LASolar).';
+  }
+  if (pathname.includes('/servicios/tecnologia-sig-fotogrametria')) {
+    return 'Hola Mapzy, quiero cotizar un levantamiento de Fotogrametría con Dron, cartografía CTM12 o estructuración de GDB ANLA/ANM.';
+  }
+  if (pathname.includes('/servicios/ordenamiento-territorial')) {
+    return 'Hola Mapzy, necesito asesoría en Ordenamiento Territorial (POT/PBOT/EOT), estudios de riesgo (Ley 1523) o viabilidad territorial.';
+  }
   if (pathname.includes('servidumbres')) {
     return 'Hola Mapzy, leí su guía sobre servidumbres en Colombia y quisiera consultar un caso.';
   }

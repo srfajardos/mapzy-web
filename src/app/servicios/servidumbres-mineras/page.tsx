@@ -16,6 +16,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import BackgroundVideo from '@/components/BackgroundVideo';
+import { ENLACES_SERVICIOS_NAV } from '@/data/servicios';
 
 const SITE_URL = 'https://www.mapzy.com.co';
 const PAGE_URL = `${SITE_URL}/servicios/servidumbres-mineras`;
@@ -479,6 +480,27 @@ export default function ServidumbresMinerasPage() {
               <p className="text-sm text-slate-600 leading-relaxed">{faq.respuesta}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Navegación cruzada a los otros 4 servicios */}
+      <section className="max-w-5xl mx-auto px-4 pb-12">
+        <div className="border-t border-slate-200 pt-10">
+          <p className="text-xs font-bold uppercase tracking-widest text-slate-500 text-center mb-5">
+            Explora nuestras otras líneas de servicio
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            {ENLACES_SERVICIOS_NAV.filter((s) => s.slug !== 'servidumbres-mineras').map((otro) => (
+              <Link
+                key={otro.slug}
+                href={otro.href}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1a2a44] bg-[#f8fafc] hover:bg-yellow-400/20 border border-slate-200 hover:border-yellow-400 px-4 py-2.5 rounded-full transition-colors"
+              >
+                {otro.tituloCorto}
+                <ChevronRight size={14} />
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

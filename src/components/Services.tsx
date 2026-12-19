@@ -22,6 +22,7 @@ export default function Services() {
       descripcion:
         'Diseño de planes de minería y exploración geológica avanzada. Cartografía geológica, fotogrametría con dron y caracterización geotécnica de yacimientos.',
       icon: Database,
+      href: '/servicios/geologia-mineria',
     },
     {
       id: 'gestion-ambiental',
@@ -29,6 +30,7 @@ export default function Services() {
       descripcion:
         'Evaluaciones de impacto ambiental (EIA) bajo MGEPEA 2026, trámites de licenciamiento, planes de manejo ambiental y remediación de ecosistemas.',
       icon: Leaf,
+      href: '/servicios/gestion-ambiental',
     },
     {
       id: 'tecnologia-sig',
@@ -36,6 +38,7 @@ export default function Services() {
       descripcion:
         'Implementación de sistemas de información geográfica completos, procesamiento fotogramétrico, análisis espacial avanzado y gemelos digitales.',
       icon: Zap,
+      href: '/servicios/tecnologia-sig-fotogrametria',
     },
     {
       id: 'ordenamiento-territorial',
@@ -43,6 +46,7 @@ export default function Services() {
       descripcion:
         'Zonificación territorial de precisión, análisis de uso del suelo y consultoría para planes de ordenamiento territorial (POT, PBOT y EOT).',
       icon: Globe,
+      href: '/servicios/ordenamiento-territorial',
     },
     {
       id: 'servidumbres-gestion-predial',

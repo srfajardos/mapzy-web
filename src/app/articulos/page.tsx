@@ -3,6 +3,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { ARTICULOS_EDITORIALES } from '@/data/articulos';
+import { client } from '@/sanity/lib/client';
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: 'Artículos Técnicos y Guías Normativas',
@@ -23,7 +26,15 @@ interface HubArticuloItem {
   readTime: string;
 }
 
-export default function ArticulosHubPage() {
+interface SanityPostResumen {
+  _id: string;
+  title?: string;
+  slug?: string;
+  summary?: string;
+  publishedAt?: string;
+}
+
+export default async function ArticulosHubPage() {
   const articulosEstaticos: HubArticuloItem[] = [
     {
       slug: 'lineamientos-estudios-ambientales-2026',
@@ -56,6 +67,17 @@ export default function ArticulosHubPage() {
     },
   ];
 
+  let postsStudio: SanityPostResumen[] = [];
+  try {
+    const query = `*[_type == "post" && defined(slug.current)] | order(publishedAt desc) [0...6] { _id, title, "slug": slug.current, summary, publishedAt }`;
+    const resultado = await client.fetch<SanityPostResumen[]>(query);
+    if (Array.isArray(resultado)) {
+      postsStudio = resultado.filter((p) => Boolean(p.slug));
+    }
+  } catch {
+    postsStudio = [];
+  }
+
   return (
     <div className="bg-white pb-20">
       <div className="bg-[#1a2a44] text-white py-20 px-4 mb-16 relative overflow-hidden">
@@ -70,7 +92,7 @@ export default function ArticulosHubPage() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {articulosEstaticos.map((art) => (
             <article
@@ -102,6 +124,64 @@ export default function ArticulosHubPage() {
             </article>
           ))}
         </div>
+
+        {/* Sección dinámica automática para publicaciones creadas en /studio */}
+        {postsStudio.length > 0 && (
+          <section className="border-t border-slate-200 pt-14">
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-widest text-yellow-600">
+                  Bitácora Editorial
+                </span>
+                <h2 className="text-2xl md:text-3xl font-black text-[#1a2a44] mt-1">
+                  Bitácora y Publicaciones desde Studio
+                </h2>
+              </div>
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1a2a44] hover:text-yellow-700 transition-colors"
+              >
+                Ver archivo completo <ChevronRight size={16} />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {postsStudio.map((post) => {
+                const fechaTexto = post.publishedAt
+                  ? new Date(post.publishedAt).toLocaleDateString('es-CO', {
+                      day: 'numeric',
+                      month: 'short',
+                      year: 'numeric',
+                    })
+                  : 'Publicación reciente';
+                return (
+                  <article
+                    key={post._id}
+                    className="p-6 rounded-3xl bg-[#f8fafc] border border-slate-200 hover:border-yellow-400 transition-all flex flex-col justify-between group"
+                  >
+                    <div>
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                        {fechaTexto}
+                      </span>
+                      <h3 className="text-lg font-bold text-[#1a2a44] group-hover:text-yellow-700 transition-colors mt-1.5 mb-2 leading-snug">
+                        {post.title || 'Publicación Mapzy'}
+                      </h3>
+                      <p className="text-sm text-slate-600 leading-relaxed mb-5 line-clamp-3">
+                        {post.summary || 'Análisis y novedades territoriales publicadas por el equipo de Mapzy.'}
+                      </p>
+                    </div>
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1a2a44] hover:text-yellow-700"
+                    >
+                      Leer publicación <ChevronRight size={14} />
+                    </Link>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );

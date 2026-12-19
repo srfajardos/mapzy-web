@@ -7,6 +7,27 @@ import type { FiltrosCaza, IntensidadCercania } from '@/lib/caza/tipos';
 
 export const dynamic = 'force-dynamic';
 
+const VENTANA_MS = 60_000;
+const MAX_PETICIONES_POR_VENTANA = 20;
+const registroPorIp = new Map<string, number[]>();
+
+function excedeLimite(ip: string): boolean {
+  const ahora = Date.now();
+  const previas = (registroPorIp.get(ip) ?? []).filter((ts) => ahora - ts < VENTANA_MS);
+  if (previas.length >= MAX_PETICIONES_POR_VENTANA) {
+    registroPorIp.set(ip, previas);
+    return true;
+  }
+  previas.push(ahora);
+  registroPorIp.set(ip, previas);
+  // Evita crecimiento indefinido en instancias longevas.
+  if (registroPorIp.size > 500) {
+    const primeraClave = registroPorIp.keys().next().value;
+    if (primeraClave) registroPorIp.delete(primeraClave);
+  }
+  return false;
+}
+
 function entero(valor: string | null, porDefecto: number, min: number, max: number): number {
   // Number(null) y Number('') valen 0, no NaN: sin este corte, un parametro
   // ausente se recortaba al minimo del rango en vez de usar el valor por
@@ -31,6 +52,17 @@ function permitidos(valor: string | null, blanca: string[]): string[] {
 }
 
 export async function GET(request: NextRequest) {
+  const ip =
+    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    request.headers.get('x-real-ip') ||
+    'unknown';
+  if (excedeLimite(ip)) {
+    return NextResponse.json(
+      { error: 'Demasiadas consultas en poco tiempo. Espera un minuto e intenta nuevamente.' },
+      { status: 429, headers: { 'Cache-Control': 'no-store' } }
+    );
+  }
+
   const q = request.nextUrl.searchParams;
 
   // Nada que venga del cliente entra al SoQL sin pasar por una lista blanca.

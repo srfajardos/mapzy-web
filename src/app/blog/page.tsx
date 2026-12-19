@@ -1,11 +1,11 @@
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { client } from '@/sanity/lib/client';
 import { urlFor } from '@/sanity/lib/image';
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+export const revalidate = 300;
 
 export const metadata = {
   title: 'Blog y Artículos | Mapzy - Tecnología Geoespacial y Sostenibilidad',
@@ -52,7 +52,7 @@ export default async function BlogPage() {
           <span className="text-yellow-400 font-bold uppercase tracking-widest text-sm mb-3 inline-block">Conocimiento Territorial</span>
           <h1 className="text-4xl md:text-6xl font-black mb-6">Nuestro Blog</h1>
           <p className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto font-light">
-            Análisis, trends y estudios sobre tecnología geoespacial, medio ambiente y recursos minerales.
+            Análisis, tendencias y estudios sobre tecnología geoespacial, medio ambiente y recursos minerales.
           </p>
         </div>
       </div>
@@ -68,10 +68,12 @@ export default async function BlogPage() {
               >
                 {/* Image */}
                 <div className="w-full lg:w-48 h-48 bg-gray-200 rounded-2xl overflow-hidden shrink-0 relative">
-                  <img
+                  <Image
                     src={post.imagen}
                     alt={post.titulo || 'Artículo sin título'}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 192px"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
 
@@ -101,9 +103,19 @@ export default async function BlogPage() {
             ))}
           </div>
         ) : (
-          <div className="text-center py-16 bg-[#f8fafc] rounded-3xl border border-slate-200 max-w-xl mx-auto p-8">
-            <h3 className="text-lg font-bold text-[#1a2a44] mb-2">Artículos en Redacción</h3>
-            <p className="text-xs text-slate-500">Estamos publicando nuevos contenidos en Sanity.io. ¡Vuelve pronto para leer nuestros últimos análisis geoespaciales!</p>
+          <div className="text-center py-14 bg-[#f8fafc] rounded-3xl border border-slate-200 max-w-2xl mx-auto p-8">
+            <h3 className="text-xl font-extrabold text-[#1a2a44] mb-3">
+              Explora nuestras Guías Técnicas y Normativas
+            </h3>
+            <p className="text-sm text-slate-600 mb-6 leading-relaxed">
+              Reunimos nuestros manuales sobre EIA (Res. 0940 de 2026), LASolar, PTO con dron 3D, ECRR, cartografía CTM12 y servidumbres en la biblioteca técnica de Mapzy.
+            </p>
+            <Link
+              href="/articulos"
+              className="inline-flex items-center gap-2 bg-[#1a2a44] text-yellow-400 px-6 py-3 rounded-xl font-bold text-sm hover:bg-[#0f172a] transition-colors"
+            >
+              Ir a Guías Técnicas <ChevronRight size={16} />
+            </Link>
           </div>
         )}
       </div>

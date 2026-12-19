@@ -6,7 +6,13 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/studio', '/articulos/dilema-vocacional'],
+        disallow: [
+          '/studio',
+          '/articulos/dilema-vocacional',
+          '/herramientas/caza',
+          '/herramientas/cotizador',
+          '/api/',
+        ],
       },
     ],
     sitemap: 'https://www.mapzy.com.co/sitemap.xml',

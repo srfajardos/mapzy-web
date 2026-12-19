@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, Calendar, User } from 'lucide-react';
 import { client } from '@/sanity/lib/client';
@@ -117,8 +118,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </header>
 
         {/* Featured Image */}
-        <div className="aspect-[21/9] w-full rounded-[2rem] overflow-hidden mb-10 shadow-lg">
-          <img src={image} alt={title} className="w-full h-full object-cover" />
+        <div className="relative aspect-[21/9] w-full rounded-[2rem] overflow-hidden mb-10 shadow-lg bg-slate-100">
+          <Image
+            src={image}
+            alt={title}
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 900px"
+            className="object-cover"
+          />
         </div>
 
         {/* Article Body */}
@@ -154,7 +162,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 const imgUrl = urlFor(block).url();
                 return (
                   <figure key={idx} className="my-6">
-                    <img src={imgUrl} alt="Imagen ilustrativa" className="rounded-2xl w-full max-h-[500px] object-cover shadow-md" />
+                    <div className="relative aspect-video w-full rounded-2xl overflow-hidden shadow-md bg-slate-100">
+                      <Image
+                        src={imgUrl}
+                        alt="Imagen ilustrativa"
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 800px"
+                        className="object-cover"
+                      />
+                    </div>
                   </figure>
                 );
               }
