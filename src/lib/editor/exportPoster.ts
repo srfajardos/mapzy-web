@@ -1,6 +1,5 @@
 import {
   FRAME_STYLES,
-  OPENFREEMAP_STYLE_URL,
   PAPER_SIZES,
   formatCoordinates,
   type CenterMarkerStyle,
@@ -10,7 +9,8 @@ import {
   type PosterFont,
   type TextOverlayStyle,
 } from '@/data/mapThemes';
-import { applyPosterTheme } from '@/lib/editor/applyPosterTheme';
+import { getThemedStyle } from '@/lib/editor/applyPosterTheme';
+import { getLiveMap } from '@/lib/editor/liveMapBridge';
 
 export interface ExportPosterOptions {
   format: 'png' | 'pdf';
@@ -167,6 +167,94 @@ function getSafeMaxTextureSize(): number {
   }
 }
 
+function hasMapDetail(sourceCanvas: HTMLCanvasElement): boolean {
+  try {
+    if (sourceCanvas.width === 0 || sourceCanvas.height === 0) return false;
+    const probe = document.createElement('canvas');
+    probe.width = 64;
+    probe.height = 64;
+    const pctx = probe.getContext('2d');
+    if (!pctx) return false;
+    pctx.drawImage(sourceCanvas, 0, 0, 64, 64);
+    const data = pctx.getImageData(0, 0, 64, 64).data;
+
+    let minR = 255;
+    let maxR = 0;
+    let minG = 255;
+    let maxG = 0;
+    let minB = 255;
+    let maxB = 0;
+
+    // Muestreo en grilla 5x5 + puntos intermedios
+    for (let gy = 0; gy < 8; gy++) {
+      for (let gx = 0; gx < 8; gx++) {
+        const px = Math.min(63, Math.round((gx + 0.5) * (64 / 8)));
+        const py = Math.min(63, Math.round((gy + 0.5) * (64 / 8)));
+        const idx = (py * 64 + px) * 4;
+        const r = data[idx];
+        const g = data[idx + 1];
+        const b = data[idx + 2];
+        if (r < minR) minR = r;
+        if (r > maxR) maxR = r;
+        if (g < minG) minG = g;
+        if (g > maxG) maxG = g;
+        if (b < minB) minB = b;
+        if (b > maxB) maxB = b;
+      }
+    }
+
+    return Math.max(maxR - minR, maxG - minG, maxB - minB) > 6;
+  } catch {
+    return false;
+  }
+}
+
+function drawCanvasCover(
+  ctx: CanvasRenderingContext2D,
+  source: HTMLCanvasElement,
+  dx: number,
+  dy: number,
+  dw: number,
+  dh: number
+): void {
+  const sw = source.width;
+  const sh = source.height;
+  if (sw === 0 || sh === 0) return;
+
+  const srcAspect = sw / sh;
+  const dstAspect = dw / dh;
+
+  let sx = 0;
+  let sy = 0;
+  let cropW = sw;
+  let cropH = sh;
+
+  if (srcAspect > dstAspect) {
+    cropW = sh * dstAspect;
+    sx = (sw - cropW) / 2;
+  } else if (srcAspect < dstAspect) {
+    cropH = sw / dstAspect;
+    sy = (sh - cropH) / 2;
+  }
+
+  ctx.drawImage(source, sx, sy, cropW, cropH, dx, dy, dw, dh);
+}
+
+function waitFrames(count: number): Promise<void> {
+  return new Promise((resolve) => {
+    let remaining = count;
+    const tick = () => {
+      remaining -= 1;
+      if (remaining <= 0) {
+        resolve();
+      } else {
+        window.requestAnimationFrame(tick);
+      }
+    };
+    window.requestAnimationFrame(tick);
+  });
+}
+
 export async function exportPoster(options: ExportPosterOptions): Promise<void> {
   const { Map: MapLibreMap } = await import('maplibre-gl');
 
@@ -197,31 +285,47 @@ export async function exportPoster(options: ExportPosterOptions): Promise<void> 
     h: Math.max(300, exportH - pad * 2 - museumBand),
   };
 
-  // Ajuste logarítmico de zoom para que el encuadre sea 1:1 respecto al preview
-  const adjustedZoom =
-    options.zoom + Math.log2(mapRect.w / Math.max(options.previewMapWidth, 200));
+  // Leer el viewport exacto del mapa en vivo (incluso si el usuario aún no soltó un moveend)
+  const liveMap = getLiveMap();
+  const liveCenter = liveMap ? liveMap.getCenter() : null;
+  const targetLng = liveCenter ? liveCenter.lng : options.lng;
+  const targetLat = liveCenter ? liveCenter.lat : options.lat;
+  const targetZoom = liveMap ? liveMap.getZoom() : options.zoom;
+  const targetBearing = liveMap ? liveMap.getBearing() : options.bearing;
+
+  // Renderizamos en tamaño CSS del preview usando pixelRatio alto (sin alterar zoom ni grosor vial)
+  const cssW = Math.max(360, Math.min(640, Math.round(options.previewMapWidth || 460)));
+  const cssH = Math.max(240, Math.round(cssW * (mapRect.h / mapRect.w)));
+  const maxRatioW = maxSafe / cssW;
+  const maxRatioH = maxSafe / cssH;
+  const desiredRatio = mapRect.w / cssW;
+  const pixelRatio = Math.min(4, maxRatioW, maxRatioH, Math.max(2, desiredRatio));
+
+  // Pre-horneamos la paleta en el JSON de estilo antes de instanciar el mapa
+  const themedStyle = await getThemedStyle(options.palette, options.showLabels);
 
   const tempContainer = document.createElement('div');
   tempContainer.style.position = 'fixed';
-  tempContainer.style.left = '-100000px';
+  tempContainer.style.left = '0px';
   tempContainer.style.top = '0px';
-  tempContainer.style.width = `${mapRect.w}px`;
-  tempContainer.style.height = `${mapRect.h}px`;
+  tempContainer.style.width = `${cssW}px`;
+  tempContainer.style.height = `${cssH}px`;
+  tempContainer.style.zIndex = '-9999';
+  tempContainer.style.opacity = '0.01';
   tempContainer.style.pointerEvents = 'none';
-  tempContainer.style.opacity = '0';
   document.body.appendChild(tempContainer);
 
   const offscreenMap = new MapLibreMap({
     container: tempContainer,
-    style: OPENFREEMAP_STYLE_URL,
-    center: [options.lng, options.lat],
-    zoom: adjustedZoom,
-    bearing: options.bearing,
+    style: themedStyle,
+    center: [targetLng, targetLat],
+    zoom: targetZoom,
+    bearing: targetBearing,
     interactive: false,
     canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true },
     fadeDuration: 0,
     attributionControl: false,
-    pixelRatio: 1,
+    pixelRatio,
   });
 
   try {
@@ -229,12 +333,7 @@ export async function exportPoster(options: ExportPosterOptions): Promise<void> 
 
     await new Promise<void>((resolve, reject) => {
       let settled = false;
-      const timer = window.setTimeout(() => {
-        if (!settled) {
-          settled = true;
-          resolve();
-        }
-      }, 12_000);
+      let loadFired = false;
 
       const finish = () => {
         if (!settled) {
@@ -244,20 +343,25 @@ export async function exportPoster(options: ExportPosterOptions): Promise<void> 
         }
       };
 
-      offscreenMap.on('style.load', () => {
-        applyPosterTheme(offscreenMap, options.palette, options.showLabels);
-      });
+      const timer = window.setTimeout(finish, 20_000);
 
-      offscreenMap.on('styledata', () => {
-        applyPosterTheme(offscreenMap, options.palette, options.showLabels);
-      });
+      const checkReady = () => {
+        if (!loadFired || settled) return;
+        if (offscreenMap.loaded() && offscreenMap.areTilesLoaded()) {
+          offscreenMap.triggerRepaint();
+          void waitFrames(2).then(finish);
+        }
+      };
 
-      offscreenMap.once('idle', () => {
-        applyPosterTheme(offscreenMap, options.palette, options.showLabels);
-        offscreenMap.once('render', () => {
-          window.setTimeout(finish, 120);
-        });
-        offscreenMap.triggerRepaint();
+      offscreenMap.once('load', () => {
+        loadFired = true;
+        checkReady();
+        if (!settled) {
+          offscreenMap.once('idle', () => {
+            offscreenMap.triggerRepaint();
+            void waitFrames(2).then(finish);
+          });
+        }
       });
 
       offscreenMap.on('error', (err) => {
@@ -282,9 +386,17 @@ export async function exportPoster(options: ExportPosterOptions): Promise<void> 
         : options.palette.land;
     ctx.fillRect(0, 0, exportW, exportH);
 
-    // 2. Render del mapa WebGL en su rectángulo exacto
-    const mapCanvas = offscreenMap.getCanvas();
-    ctx.drawImage(mapCanvas, mapRect.x, mapRect.y, mapRect.w, mapRect.h);
+    // 2. Render del mapa WebGL verificando que realmente tenga detalle (con respaldo del mapa vivo)
+    const offscreenCanvas = offscreenMap.getCanvas();
+    if (hasMapDetail(offscreenCanvas)) {
+      drawCanvasCover(ctx, offscreenCanvas, mapRect.x, mapRect.y, mapRect.w, mapRect.h);
+    } else if (liveMap && hasMapDetail(liveMap.getCanvas())) {
+      drawCanvasCover(ctx, liveMap.getCanvas(), mapRect.x, mapRect.y, mapRect.w, mapRect.h);
+    } else {
+      throw new Error(
+        'No se pudieron renderizar los datos vectoriales del mapa. Verifica tu conexión e intenta de nuevo.'
+      );
+    }
 
     // Línea perimetral fina si hay marco
     if (options.showFrame) {

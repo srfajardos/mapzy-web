@@ -21,6 +21,7 @@ import {
   formatCoordinates,
 } from '@/data/mapThemes';
 import { applyPosterTheme } from '@/lib/editor/applyPosterTheme';
+import { registerLiveMap } from '@/lib/editor/liveMapBridge';
 
 export default function MapEditor() {
   const {
@@ -74,9 +75,6 @@ export default function MapEditor() {
     if (!container || mapInstanceRef.current) return;
 
     const initial = useMapStore.getState();
-    const initialPalette = initial.isCustomMode
-      ? initial.mapColors
-      : (MAP_THEMES_BY_ID[initial.theme] ?? MAP_THEMES_BY_ID.mapzy).colors;
 
     const map = new MapLibreMap({
       container,
@@ -92,21 +90,16 @@ export default function MapEditor() {
     });
 
     mapInstanceRef.current = map;
+    registerLiveMap(map);
 
-    const syncTheme = () => {
+    map.on('style.load', () => {
       const state = useMapStore.getState();
       const palette = state.isCustomMode
         ? state.mapColors
         : (MAP_THEMES_BY_ID[state.theme] ?? MAP_THEMES_BY_ID.mapzy).colors;
       applyPosterTheme(map, palette, state.showLabels);
-    };
-
-    map.on('style.load', () => {
-      applyPosterTheme(map, initialPalette, initial.showLabels);
       setMapReady(true);
     });
-
-    map.on('styledata', syncTheme);
 
     map.on('moveend', (evt: MapLibreEvent) => {
       // Solo actualizamos el store tras movimientos del usuario o animaciones terminadas.
@@ -128,6 +121,7 @@ export default function MapEditor() {
 
     return () => {
       resizeObserver.disconnect();
+      registerLiveMap(null);
       map.remove();
       mapInstanceRef.current = null;
       setMapReady(false);
