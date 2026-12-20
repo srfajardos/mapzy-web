@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Map as MapLibreMap, type MapLibreEvent } from 'maplibre-gl';
+import { Map as MapLibreMap, setWorkerUrl, type MapLibreEvent } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import {
   Plus,
@@ -21,6 +21,7 @@ import {
   formatCoordinates,
 } from '@/data/mapThemes';
 import { applyPosterTheme } from '@/lib/editor/applyPosterTheme';
+import { configureMapLibreWorker } from '@/lib/editor/configureMapLibre';
 import { registerLiveMap } from '@/lib/editor/liveMapBridge';
 
 export default function MapEditor() {
@@ -75,6 +76,7 @@ export default function MapEditor() {
     if (!container || mapInstanceRef.current) return;
 
     const initial = useMapStore.getState();
+    configureMapLibreWorker(setWorkerUrl);
 
     const map = new MapLibreMap({
       container,

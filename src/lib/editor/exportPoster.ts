@@ -10,6 +10,7 @@ import {
   type TextOverlayStyle,
 } from '@/data/mapThemes';
 import { getThemedStyle } from '@/lib/editor/applyPosterTheme';
+import { configureMapLibreWorker } from '@/lib/editor/configureMapLibre';
 import { getLiveMap } from '@/lib/editor/liveMapBridge';
 
 export interface ExportPosterOptions {
@@ -256,7 +257,8 @@ function waitFrames(count: number): Promise<void> {
 }
 
 export async function exportPoster(options: ExportPosterOptions): Promise<void> {
-  const { Map: MapLibreMap } = await import('maplibre-gl');
+  const { Map: MapLibreMap, setWorkerUrl } = await import('maplibre-gl');
+  configureMapLibreWorker(setWorkerUrl);
 
   const sizeDef =
     PAPER_SIZES.find((p) => p.id === options.paperSize) ?? PAPER_SIZES[3];
